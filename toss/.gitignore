@@ -1,0 +1,5 @@
+node_modules
+dist
+*.ait
+src/snapshot.json
+store-assets/screenshot_*.png
