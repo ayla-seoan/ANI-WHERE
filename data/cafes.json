@@ -6573,5 +6573,30 @@
     "editor": "자동",
     "intro": "",
     "intro_src": ""
+  },
+  {
+    "row_id": "4019f5061b",
+    "entry_id": "4afadbc839",
+    "revision": 2,
+    "status": "active",
+    "updated_at": "2026-12-04T01:27:44+00:00",
+    "cafe_name": "스테이지 비밀 (Stage Bemill) 홍대 2층",
+    "work": "디지몬 어드벤처",
+    "characters": "",
+    "address": "서울 마포구 동교로 161",
+    "lat": 37.55596,
+    "lng": 126.9197,
+    "start_date": "2026-12-11",
+    "end_date": "2027-03-14",
+    "perks": "",
+    "goods": "",
+    "source": "AI 자동 수집",
+    "note": "정확한 주소 (Notion 좌표) | notion:420b77b7c99a8184a182c109416afae6",
+    "images": "https://yusliwxhuvjsfvfgiynk.supabase.co/storage/v1/object/public/uploads/14b83cf061ff.webp",
+    "tags": "",
+    "links": "https://x.com/stage_bemill/status/2123687828198728092 https://be-mill.com/products/view/U0VPWHRPW7 https://x.com/stage_bemill https://recal.kr/ko/e/offline/exhibition-digimon-adventure-destined",
+    "editor": "AI",
+    "intro": "[소개]\n디지몬 애니메이션 9개 시리즈를 한자리에서 볼 수 있는 첫 전시다\n1999년 「디지몬 어드벤처」부터 최신작 「디지몬 비트브레이크」까지 다룬다\n디지몬 글로벌 투어의 첫 개최지가 스테이지 비밀 홍대다\n관람 소요 시간은 2시간이고 전체관람가다\n\n[체험]\n세계 최초로 공개되는 신규 3D 조형물 7종\n최애 디지몬과 함께하는 테마 포토존\n\n[굿즈]\n한국 전시에서만 살 수 있는 한정 MD를 판매한다\n\n[입장]\n운영 기간 2026년 12월 11일(금)~2027년 3월 14일(일)\n운영 시간 평일·주말 11:00~20:00, 입장 마감 19:00\n복지 할인 - 장애인 본인 20% 할인\n무료입장 - 24개월 미만 영유아\n할인은 현장 발권 시에만 적용되고 증빙 서류를 가져가야 하며 중복 할인은 안 된다\n\n[예매]\n상품 페이지의 예매하기 버튼으로 예매한다\n티켓 사용 기간은 2026-12-11~2027-03-14이다\n양도와 재입장은 안 된다\n발행 수와 1인당 구매 한도 제한은 없다\n입장 시 현장 매표소에서 예매 내역을 확인한다\n\n[환불]\n운영 기간 중에는 언제든 100% 환불할 수 있다\n운영 종료 후 미사용 티켓은 별도 신청 없이 100% 자동 환불된다\n\n[오시는 길]\n지하철 2호선 홍대입구역 1번 출구에서 도보 약 4분\n자가용은 공영주차장 이용을 안내한다\n\n[문의]\n\n※ 기본 입장료 금액은 공식 페이지에 없고 판매 가격이 날짜에 따라 달라질 수 있다고만 안내한다\n※ 전시 섹션별 구성과 굿즈 품목·가격은 공식 페이지에 없다\n(출처: BEMILL 예매 페이지)",
+    "intro_src": "https://be-mill.com/products/view/U0VPWHRPW7"
   }
 ]
