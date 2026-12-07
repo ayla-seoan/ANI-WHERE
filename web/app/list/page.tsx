@@ -3,6 +3,7 @@ import { getPopupData } from "@/lib/data";
 import { todayKST, toItem } from "@/lib/popup";
 import ListView from "@/components/browse/ListView";
 import EmptyState from "@/components/EmptyState";
+import { Ad } from "@/components/ads/Ad";
 
 export const revalidate = 600;
 
@@ -18,5 +19,5 @@ export default async function ListPage() {
   const today = todayKST();
   if (!popups.length)
     return <EmptyState title="지금은 팝업 정보를 불러오지 못했어요" hint="잠시 뒤 새로 고침해 보세요." />;
-  return <ListView items={popups.map(toItem)} today={today} />;
+  return <ListView items={popups.map(toItem)} today={today} ad={<Ad />} />;
 }

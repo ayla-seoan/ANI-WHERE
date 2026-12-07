@@ -1,3 +1,4 @@
+import { Ad, CoupangBanner } from "@/components/ads/Ad";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getPopup, getPopupData } from "@/lib/data";
@@ -368,6 +369,8 @@ export default async function PopupPage({ params }: Props) {
         edit={<EditPanel entryId={p.id} data={edit} byWork={byWork} history={history} histLv={histLv} />}
       />
 
+      <Ad />
+
       {(sims.length > 0 || near.length > 0) && (
         <div className="ad-similar">
           {sims.length > 0 && (
@@ -397,6 +400,8 @@ export default async function PopupPage({ params }: Props) {
           )}
         </div>
       )}
+
+      <CoupangBanner />
     </article>
   );
 }

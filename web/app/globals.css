@@ -4024,3 +4024,39 @@ svg {
     transform: none;
   }
 }
+
+/* ---------- 광고 칸 (components/ads, 12/7): 홈 · 리스트 · 상세에 한 칸씩. 번호가 없으면 그려지지 않는다 ---------- */
+.adslot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin: 20px auto;
+  max-width: 100%;
+  overflow: hidden;
+}
+.adslot-tag {
+  align-self: flex-end;
+  font-size: 11px;
+  line-height: 1;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 2px 5px;
+}
+.adslot-box {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+.adslot.coupang .coupang-frame {
+  border: 0;
+  width: 100%;
+  max-width: 680px;
+}
+.adslot-note {
+  margin: 0;
+  font-size: 11px;
+  color: var(--muted);
+  text-align: center;
+}

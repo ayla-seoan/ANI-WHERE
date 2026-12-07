@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { goLogin, useMember } from "../member/MemberContext";
 import type { Item } from "@/lib/popup";
@@ -26,7 +26,7 @@ import {
 
 const LIST_PAGE = 24; // 앱 LIST_PAGE: 처음 24장(4열 × 6줄), '더보기' 마다 24장씩
 
-export default function ListView({ items, today }: { items: Item[]; today: string }) {
+export default function ListView({ items, today, ad }: { items: Item[]; today: string; ad?: ReactNode }) {
   const { cond, set, reset, ready } = useCond();
   const [sheet, setSheet] = useFilterToggle(cond, ready);
   const [n, setN] = useState(LIST_PAGE);
@@ -162,6 +162,7 @@ export default function ListView({ items, today }: { items: Item[]; today: strin
                   </button>
                 </div>
               )}
+              {ad}
             </>
           ) : (
             favOnly && applyCond(items, cond, today).length ? (

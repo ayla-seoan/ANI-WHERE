@@ -25,6 +25,7 @@ import { rankScores } from "@/lib/server/rank";
 import { homeReviews, KINDS } from "@/lib/server/member";
 import { rankOrder, TOP_N } from "@/lib/rank";
 import { HelpIcon } from "@/components/Icons";
+import { Ad } from "@/components/ads/Ad";
 
 export const revalidate = 600;
 
@@ -163,6 +164,8 @@ export default async function Home() {
       {top.length > 0 && <RankBanner items={top} today={today} />}
 
       <NewSection items={fresh} areas={topAreas(liveItems)} today={today} />
+
+      <Ad />
 
       <section className="ah-sec ah-end" aria-labelledby="ah-end-h">
         <SecHead id="ah-end-h" title="곧 끝나는 팝업" icon={<ClockLine />}>
