@@ -3673,5 +3673,30 @@
     "editor": "AI",
     "intro": "",
     "intro_src": ""
+  },
+  {
+    "row_id": "2bba41a8f4",
+    "entry_id": "c79d3a0f89",
+    "revision": 2,
+    "status": "deleted",
+    "updated_at": "2026-12-07T17:31:41+00:00",
+    "cafe_name": "용산 아이파크몰",
+    "work": "싫은 채로 있게 해줘",
+    "characters": "",
+    "address": "서울 용산구 한강대로23길 55",
+    "lat": 37.52925,
+    "lng": 126.96418,
+    "start_date": "2026-12-01",
+    "end_date": "2026-12-07",
+    "perks": "",
+    "goods": "",
+    "source": "기간 종료",
+    "note": "정확한 주소 (Notion 좌표) | notion:426b77b7c99a817d9f05fd8af332ca81",
+    "images": "https://yusliwxhuvjsfvfgiynk.supabase.co/storage/v1/object/public/uploads/c642ceb05fff.webp",
+    "tags": "",
+    "links": "https://x.com/MOAEKU/status/2121890953820594410 https://x.com/MOAEKU2 https://recal.kr/ko/e/offline/popup-kiraide-moaeku",
+    "editor": "자동",
+    "intro": "",
+    "intro_src": ""
   }
 ]
