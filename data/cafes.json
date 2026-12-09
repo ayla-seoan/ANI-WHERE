@@ -3773,5 +3773,30 @@
     "editor": "자동",
     "intro": "",
     "intro_src": ""
+  },
+  {
+    "row_id": "0a957c441c",
+    "entry_id": "98a634e0cc",
+    "revision": 2,
+    "status": "deleted",
+    "updated_at": "2026-12-09T15:28:45+00:00",
+    "cafe_name": "용산 아이파크몰 리빙파크 3층 도파민스테이션",
+    "work": "화산귀환",
+    "characters": "",
+    "address": "서울 용산구 한강대로23길 55 (리빙파크 3층 도파민스테이션)",
+    "lat": 37.52925,
+    "lng": 126.96418,
+    "start_date": "2026-11-12",
+    "end_date": "2026-12-09",
+    "perks": "",
+    "goods": "",
+    "source": "기간 종료",
+    "note": "정확한 주소 (Notion 좌표) | notion:412b77b7c99a81ac9961e4da365e5e91",
+    "images": "6dd2a0175d3b.webp",
+    "tags": "사전 예약",
+    "links": "https://www.instagram.com/p/DfCD5eXGOtj https://recal.kr/ko/e/offline/popup-hwasan-gwihwan-yongsan",
+    "editor": "자동",
+    "intro": "",
+    "intro_src": ""
   }
 ]
