@@ -4073,5 +4073,30 @@
     "editor": "자동",
     "intro": "",
     "intro_src": ""
+  },
+  {
+    "row_id": "5467df8258",
+    "entry_id": "351a2c4b3d",
+    "revision": 2,
+    "status": "deleted",
+    "updated_at": "2026-12-11T15:44:34+00:00",
+    "cafe_name": "애니메이트 카페 홍대점",
+    "work": "죠죠의 기묘한 모험",
+    "characters": "",
+    "address": "서울 마포구 양화로 188 AK&홍대 5층",
+    "lat": 37.55786,
+    "lng": 126.9264,
+    "start_date": "2026-11-28",
+    "end_date": "2026-12-11",
+    "perks": "",
+    "goods": "",
+    "source": "기간 종료",
+    "note": "정확한 주소 (Notion 좌표) | notion:e2412b77b7c99a81e49e3ff45274099d",
+    "images": "https://yusliwxhuvjsfvfgiynk.supabase.co/storage/v1/object/public/uploads/a8d303ded6dd.webp",
+    "tags": "",
+    "links": "https://x.com/animate_hongdae/status/2118629474782617735 http://www.animate-onlineshop.co.kr/ https://recal.kr/ko/e/offline/animate-fair-jojo",
+    "editor": "자동",
+    "intro": "",
+    "intro_src": ""
   }
 ]
