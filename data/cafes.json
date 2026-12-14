@@ -3523,5 +3523,30 @@
     "editor": "자동",
     "intro": "",
     "intro_src": ""
+  },
+  {
+    "row_id": "482e220da0",
+    "entry_id": "e34e4734a8",
+    "revision": 1,
+    "status": "active",
+    "updated_at": "2026-12-14T23:23:05+00:00",
+    "cafe_name": "경희대학교 평화의 전당",
+    "work": "소녀전선2: 망명",
+    "characters": "",
+    "address": "서울 동대문구 경희대로 26",
+    "lat": 37.59868,
+    "lng": 127.05277,
+    "start_date": "2026-12-20",
+    "end_date": "2026-12-20",
+    "perks": "",
+    "goods": "",
+    "source": "AI 자동 수집",
+    "note": "정확한 주소 (Notion 좌표) | notion:22425b77b7c99a81f9b5a7c2aa501e7c",
+    "images": "https://yusliwxhuvjsfvfgiynk.supabase.co/storage/v1/object/public/uploads/56bf144b0a8f.webp",
+    "tags": "",
+    "links": "https://cafe.naver.com/exilium/68158 https://recal.kr/ko/e/offline/gfl2-concert",
+    "editor": "AI",
+    "intro": "",
+    "intro_src": ""
   }
 ]
