@@ -3548,5 +3548,30 @@
     "editor": "AI",
     "intro": "",
     "intro_src": ""
+  },
+  {
+    "row_id": "3f070bb240",
+    "entry_id": "3d5869f7c1",
+    "revision": 2,
+    "status": "deleted",
+    "updated_at": "2026-12-15T17:00:50+00:00",
+    "cafe_name": "애니메이트 카페 홍대점",
+    "work": "타네무라 아리나",
+    "characters": "타네무라 아리나 대표 작품 등장인물 (세부 캐릭터 확인 필요)",
+    "address": "서울 마포구 양화로 188 AK&홍대 5층",
+    "lat": 37.55786,
+    "lng": 126.9264,
+    "start_date": "2026-11-20",
+    "end_date": "2026-12-15",
+    "perks": "",
+    "goods": "",
+    "source": "기간 종료",
+    "note": "정확한 주소 (Notion 좌표) | notion:40cb77b7c99a819d85f2c5bdca16b437",
+    "images": "https://yusliwxhuvjsfvfgiynk.supabase.co/storage/v1/object/public/uploads/de13e1834f46.webp",
+    "tags": "",
+    "links": "https://spacegalleria.co.kr/exhibition/38 https://x.com/animatecafe_kor https://recal.kr/ko/e/offline/popup-tanemura-arina",
+    "editor": "자동",
+    "intro": "",
+    "intro_src": ""
   }
 ]
