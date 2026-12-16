@@ -3598,5 +3598,30 @@
     "editor": "AI",
     "intro": "",
     "intro_src": ""
+  },
+  {
+    "row_id": "91e0336ab2",
+    "entry_id": "c6bfcf3989",
+    "revision": 3,
+    "status": "deleted",
+    "updated_at": "2026-12-16T16:18:27+00:00",
+    "cafe_name": "애니메이트 카페 홍대점",
+    "work": "아이돌리쉬세븐",
+    "characters": "아이돌리쉬세븐 멤버 (다수)",
+    "address": "서울 마포구 양화로 188 AK&홍대 5층",
+    "lat": 37.5663,
+    "lng": 126.9019,
+    "start_date": "2026-11-12",
+    "end_date": "2026-12-16",
+    "perks": "",
+    "goods": "",
+    "source": "기간 종료",
+    "note": "대략 위치",
+    "images": "543cad00bd64.png",
+    "tags": "",
+    "links": "https://x.com/animatecafe_kor/status/1986723032703139907",
+    "editor": "자동",
+    "intro": "",
+    "intro_src": ""
   }
 ]
