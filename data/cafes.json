@@ -3573,5 +3573,30 @@
     "editor": "자동",
     "intro": "",
     "intro_src": ""
+  },
+  {
+    "row_id": "28d20e3a88",
+    "entry_id": "afb7aa645b",
+    "revision": 1,
+    "status": "active",
+    "updated_at": "2026-12-16T01:31:26+00:00",
+    "cafe_name": "애니메이트 카페 홍대점",
+    "work": "마법소녀 마도카☆마기카",
+    "characters": "",
+    "address": "서울 마포구 양화로 188 AK&홍대 5층",
+    "lat": 37.55786,
+    "lng": 126.9264,
+    "start_date": "2026-12-19",
+    "end_date": "2027-01-03",
+    "perks": "",
+    "goods": "",
+    "source": "AI 자동 수집",
+    "note": "정확한 주소 (Notion 좌표) | notion:e437b77b7c99a815b8549c0705cdcbd9",
+    "images": "https://yusliwxhuvjsfvfgiynk.supabase.co/storage/v1/object/public/uploads/6631b3facbce.webp",
+    "tags": "",
+    "links": "https://x.com/animateonlineKR/status/2132762611133346217 http://www.animate-onlineshop.co.kr https://x.com/animateonlineKR https://recal.kr/ko/e/offline/animate-fair-madoka-balloon",
+    "editor": "AI",
+    "intro": "",
+    "intro_src": ""
   }
 ]
