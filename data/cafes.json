@@ -3623,5 +3623,30 @@
     "editor": "자동",
     "intro": "",
     "intro_src": ""
+  },
+  {
+    "row_id": "2208cf46d2",
+    "entry_id": "208ec4c8ab",
+    "revision": 1,
+    "status": "active",
+    "updated_at": "2026-12-17T03:30:08+00:00",
+    "cafe_name": "팝콘D스퀘어 성수",
+    "work": "닌텐도 게임 캐릭터",
+    "characters": "",
+    "address": "서울 성동구 연무장길 37-29",
+    "lat": 37.54367,
+    "lng": 127.05374,
+    "start_date": "2026-12-18",
+    "end_date": "2027-01-24",
+    "perks": "",
+    "goods": "팝업 신상 굿즈 1차 (12.18 최초 공개)\n크리스마스 한정 럭키박스 (12.24 판매 시작)",
+    "source": "AI 자동 수집",
+    "note": "정확한 주소 (Notion 좌표) | notion:438b77b7c99a81408846e4623870d936",
+    "images": "https://yusliwxhuvjsfvfgiynk.supabase.co/storage/v1/object/public/uploads/42b046e95e42.webp",
+    "tags": "",
+    "links": "https://x.com/daewonmedia_tv/status/2133018090028073295 https://x.com/daewonmedia_tv https://www.instagram.com/popcon_daewonmedia/ https://recal.kr/ko/e/offline/popcond-seongsu-nintendo-popup-2612",
+    "editor": "AI",
+    "intro": "",
+    "intro_src": ""
   }
 ]
