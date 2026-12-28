@@ -79,4 +79,5 @@ AI 코딩 도구가 이 저장소에서 작업할 때 지켜야 할 것.
 - 로컬 시험 서버를 다 쓰면 끈다 — 지난 세션 서버가 며칠씩 남아 있었다 (11/20 3000 · 3100 · 3110).
 - MCP 서버(`mcp_server/`)는 읽기 전용. 쓰기 도구를 만들지 않고, `note`·`editor`·`source`·리뷰 본문·닉네임은 내보내지 않는다. stdout 에 print 하지 않는다.
 - 테스트·로컬 실행은 실제 `data/` 를 바꿀 수 있다 (앱을 켜면 Notion 동기화·기간 종료 처리가 돈다). 시험할 때는 `ANIWHERE_DATA_DIR` 로 임시 복사본을 쓴다 (`tests/e2e/conftest.py` 참고).
+- 화면 이벤트(014_events, 12/28 최종 프로젝트)는 웹 `/api/ev` 한곳으로만 쌓는다. 이름 · 연락처 · IP · 회원 번호를 넣지 않는다. 지표는 `common/stats.event_metrics`, 기록은 `scripts/event_report.py --save` → `docs/event-log.md`(쌓기만). 이벤트 이름을 바꾸거나 더하면 route 의 `EVENTS` · `db.md` 17번 · 개인정보처리방침을 같이 고친다.
 - `.claude/hooks/` 가 커밋 전 검사(키·민감정보·코드 속 프롬프트)와 프롬프트 덮어쓰기 차단을 한다. 훅에 걸리면 우회하지 말고 원인을 고친다.

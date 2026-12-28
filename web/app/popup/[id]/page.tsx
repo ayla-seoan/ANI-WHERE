@@ -315,7 +315,7 @@ export default async function PopupPage({ params }: Props) {
             <h2 id="ad-link-h" className="ad-h2">
               참고 웹사이트
             </h2>
-            <div className="ad-links">
+            <div className="ad-links" data-ev="link" data-cafe={p.id}>
               {p.links.map((u) => (
                 <a key={u} href={u} target="_blank" rel="noopener noreferrer nofollow">
                   <span>{hostOf(u)}</span>

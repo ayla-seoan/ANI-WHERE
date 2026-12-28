@@ -368,3 +368,64 @@ def survey_compare(rows: list[dict]) -> dict:
                            if p["만족도 (1차)"] and p["만족도 (2차)"]),
     }
     return {"1차": a, "2차": b, "지표": metrics, "같은 사람": same, "짝": pairs}
+
+
+# ------------------------------------------------------------------ 화면 이벤트 (014_events, 12/28)
+# 최종 프로젝트: 업데이트 1~3 출시 전 1주 vs 출시 후 2주를 같은 함수로 센다.
+# 사람 = 브라우저 무작위 번호(anon). 이름 · 연락처 · IP 는 없다.
+EVENT_HEADERS = ["row_id", "entry_id", "revision", "status", "updated_at",
+                 "name", "anon", "sess", "cafe_id", "path", "ms"]
+# 상세에 바로 들어온 경우(공유 링크 등)는 '첫 화면 → 상세' 시간에서 뺀다
+DIRECT_LANDING_MS = 1500
+
+
+def _kst_day(ts: str) -> str:
+    try:
+        t = datetime.fromisoformat(str(ts).replace("Z", "+00:00"))
+    except ValueError:
+        return ""
+    if t.tzinfo is None:
+        t = t.replace(tzinfo=timezone.utc)
+    return t.astimezone(timezone(timedelta(hours=9))).date().isoformat()
+
+
+def _median(xs: list[float]) -> float | None:
+    if not xs:
+        return None
+    s = sorted(xs)
+    m = len(s) // 2
+    return float(s[m]) if len(s) % 2 else (s[m - 1] + s[m]) / 2
+
+
+def event_metrics(rows: list[dict], since: str, until: str) -> dict:
+    """since ~ until (KST 날짜, 둘 다 포함) 의 이벤트로 최종 기획의 지표 3개를 센다.
+
+    - 공지 링크 비율 = 상세를 연 사람 중 참고 웹사이트를 누른 사람
+    - 캘린더 비율   = 북마크한 사람 중 캘린더를 연 사람
+    - 첫 화면 → 상세 = 탭마다 첫 상세 열기까지 걸린 초의 중앙값 (상세로 바로 들어온 탭은 뺌)
+    """
+    rs = [r for r in rows if str(r.get("status", "active")) == "active" and since <= _kst_day(r.get("updated_at", "")) <= until]
+    who: dict[str, set] = {}
+    for r in rs:
+        who.setdefault(str(r.get("name")), set()).add(str(r.get("anon")))
+    first: dict[str, float] = {}
+    for r in sorted(rs, key=lambda r: str(r.get("updated_at"))):
+        if r.get("name") == "detail_view" and r.get("sess") not in first:
+            first[str(r.get("sess"))] = float(r.get("ms") or 0)
+    timed = [ms / 1000 for ms in first.values() if ms >= DIRECT_LANDING_MS]
+
+    def rate(base: str, did: str) -> dict:
+        b = who.get(base, set())
+        n = len(b & who.get(did, set()))
+        return {"분모": len(b), "분자": n, "비율": round(n / len(b) * 100, 1) if b else None}
+
+    return {
+        "기간": f"{since} ~ {until}",
+        "이벤트 수": len(rs),
+        "사람 수": len({str(r.get("anon")) for r in rs}),
+        "공지 링크 비율": rate("detail_view", "link_official"),
+        "캘린더 비율": rate("bookmark_on", "calendar_open"),
+        "첫 화면→상세 중앙값초": round(m, 1) if (m := _median(timed)) is not None else None,
+        "첫 화면→상세 탭 수": len(timed),
+        "상세로 바로 들어온 탭": len(first) - len(timed),
+    }

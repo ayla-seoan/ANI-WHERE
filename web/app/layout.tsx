@@ -19,6 +19,7 @@ import InstallHint from "@/components/InstallHint";
 import SWRegister from "@/components/SWRegister";
 import ScrollTop from "@/components/ScrollTop";
 import NavProgress from "@/components/NavProgress";
+import EvTracker from "@/components/EvTracker";
 import { Suspense } from "react";
 import Toast from "@/components/member/Toast";
 import { MemberProvider, type MeLite } from "@/components/member/MemberContext";
@@ -115,6 +116,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
         <Suspense fallback={null}>
           <NavProgress />
         </Suspense>
+        <EvTracker />
         <ScrollTop />
         <InstallHint />
         <SWRegister />

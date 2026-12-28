@@ -41,9 +41,11 @@ export const HEADERS: Record<string, string[]> = {
   // 013_blog_posts (찾아 둔 블로그 후기 · 팝업마다 네이버에 물어본 날, 11/19). common/blog.py POST_HEADERS · CHECK_HEADERS
   blog_posts: [...BASE, "cafe_id", "link", "title", "descr", "blogger", "day", "thumb"],
   blog_checks: [...BASE, "cafe_id", "day", "found"],
+  // 014_events (화면 이벤트 기록 — 이름 · 연락처 없이 무작위 번호만, 12/28)
+  events: [...BASE, "name", "anon", "sess", "cafe_id", "path", "ms"],
 };
 const FLOATS = new Set(["lat", "lng"]); // DB 는 double precision (빈칸 ↔ null)
-const INTS = new Set(["revision", "calls"]); // DB 는 integer
+const INTS = new Set(["revision", "calls", "ms"]); // DB 는 integer
 export type Table = keyof typeof HEADERS;
 
 export function mode(): Mode {
