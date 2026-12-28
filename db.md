@@ -231,3 +231,13 @@ append-only 의 두 번째 예외 (첫 번째는 009 탈퇴 회원 파기). 사�
 - 처음엔 정확도순(sort=sim)으로, 그다음부터는 최신순(sort=date)으로 물어 **아직 없는 링크만** 더한다. 대표 사진(og:image)도 새 글만 한 번 받아 저장한다.
 - 실패(한도 · 연결 실패)여도 저장해 둔 글은 그대로 보여 준다. 코드: `common/blog.py` `refresh` · `web/lib/server/blog.ts` `refresh`.
 - append-only, anon 은 읽기 · 쌓기만. 주간 정리(012 → 013 에서 다시 만듦)가 내린 팝업의 글 · 확인 기록도 함께 지운다.
+
+## 17. 화면 이벤트 기록 (014, 12/28)
+
+`events` 표 — 최종 프로젝트(업데이트 1~3)의 **출시 전 1주 vs 출시 후 2주**를 같은 기준으로 재려고 공개 웹의 화면 이벤트를 쌓는다.
+
+- 쓰는 곳: 웹 `app/api/ev/route.ts` 하나 (서버, anon 키). 브라우저는 `lib/ev.ts` 로 보내고, `components/EvTracker.tsx`(상세 · 캘린더 · 참고 웹사이트)와 `MemberContext`(북마크 저장 성공)가 부른다.
+- 칸: `name`(detail_view · link_official · calendar_open · bookmark_on) · `anon`(브라우저 무작위 번호) · `sess`(탭 무작위 번호) · `cafe_id` · `path` · `ms`(그 탭의 첫 화면부터 걸린 시간, 상세 열기에만).
+- 이름 · 연락처 · IP · 회원 번호는 넣지 않는다. 관리자와 검색 로봇은 세지 않는다. 저장이 실패해도 화면에는 영향이 없다(항상 204).
+- 지표 계산은 `common/stats.event_metrics` 한곳, 기록은 `python scripts/event_report.py --since … --until … --save` → `docs/event-log.md`.
+- append-only (anon 은 SELECT·INSERT 만).

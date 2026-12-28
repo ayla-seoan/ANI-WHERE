@@ -3,6 +3,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { createContext, useCallback, useContext, useState } from "react";
 import { toggleFavAction } from "@/app/actions";
 import { toast } from "./Toast";
+import { ev } from "@/lib/ev";
 
 // 로그인한 회원 · 내 북마크를 화면 어디서나 (레이아웃이 서버에서 읽어 넘겨준다).
 export type MeLite = { nick: string; avatar: string; admin: boolean; key4: string } | null;
@@ -52,6 +53,7 @@ export function MemberProvider({ me, favIds, children }: { me: MeLite; favIds: s
           else toast(res.error || "북마크를 저장하지 못했어요. 잠시 뒤 다시 눌러 주세요.", "error");
           return;
         }
+        if (on) ev("bookmark_on", { cafe_id: cafeId });
         toast(
           on ? "북마크했어요. 내 캘린더에서 볼 수 있어요." : "북마크를 해제했어요.",
           on ? "bookmark" : "unbookmark",
