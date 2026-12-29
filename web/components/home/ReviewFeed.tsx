@@ -37,6 +37,43 @@ const KIND_CLASS: Record<string, string> = { "다녀온 후기": "visit", 기대
 const two = (n: number) => String(n).padStart(2, "0");
 
 /** 처음(서버와 같은 글자)엔 '11.25 14:30', 화면이 뜬 뒤에는 '10분 전' */
+/** 후기가 없을 때 (12/29 D안): 채워졌을 때의 카드를 흐리게 깔고 가운데 안내 상자 */
+function EmptyTop({ kind }: { kind: string }) {
+  const name = kind === "전체" ? "후기" : kind;
+  const ga = /[가-힣]$/.test(name) && (name.charCodeAt(name.length - 1) - 0xac00) % 28 ? "이" : "가";
+  const soon = kind === "기대평";
+  return (
+    <div className="ah-fd-top ah-fd-empty">
+      <div className="ah-fd-ghost" aria-hidden>
+        <span className="g-hero" />
+        <span className="g-in">
+          <b style={{ width: "40%" }} />
+          <b style={{ width: "85%" }} />
+          <b style={{ width: "70%" }} />
+        </span>
+      </div>
+      <div className="ah-fd-emsg">
+        <div>
+          <strong>
+            아직 {name}
+            {ga} 없어요
+          </strong>
+          <span>
+            첫 {name}
+            {ga} 이 자리에 크게 보여요.
+          </span>
+          <Link href={soon ? "/list?span=%EC%98%88%EC%A0%95" : "/list"} prefetch={false}>
+            {soon ? "곧 열리는 팝업 보기" : "팝업 보러 가기"}
+            <svg viewBox="0 0 24 24" aria-hidden>
+              <path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </Link>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function whenText(stamp: string, now: number | null): string {
   const t = Date.parse(stamp);
   if (!t) return "";
@@ -178,7 +215,7 @@ export default function ReviewFeed({
                 </div>
               </article>
             ) : (
-              <div className="ah-empty ah-fd-top">아직 &apos;{kind}&apos; 후기가 없어요.</div>
+              <EmptyTop kind={kind} />
             )}
 
             <div className="ah-fd-side">
@@ -216,7 +253,18 @@ export default function ReviewFeed({
                   ))}
                 </ol>
               ) : (
-                <p className="ah-fd-none">다른 후기가 아직 없어요.</p>
+                <div className="ah-fd-ghostline">
+                  {[0, 1].map((i) => (
+                    <span key={i} className="ah-fd-grow" aria-hidden>
+                      <i />
+                      <span>
+                        <b />
+                        <b />
+                      </span>
+                    </span>
+                  ))}
+                  <p className="ah-fd-none">새 후기가 오면 이렇게 줄지어 보여요.</p>
+                </div>
               )}
             </div>
           </div>
