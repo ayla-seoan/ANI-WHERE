@@ -526,7 +526,6 @@ export default function MapCanvas({
                   <div className="c">{q.name}</div>
                   <div className="a">{q.address}</div>
                   <div className="d">{periodDot(q)}</div>
-                  {spot.length === 1 && <div className="go">한 번 더 누르면 상세</div>}
                 </div>
               </Link>
             );
