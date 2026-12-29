@@ -397,6 +397,48 @@
   border-color: var(--accent);
   color: var(--accent-deep);
 }
+/* 업데이트 1 (12/29): 위치 · 일정 아래 '공식 공지 · 예약' 칸 (한 줄 전체) */
+.ad-links-box {
+  grid-column: 1 / -1;
+}
+.ad-links-box > div {
+  flex: 1;
+  gap: 10px;
+}
+.ad-links-box .ad-links a {
+  align-self: auto;
+  padding: 0 14px;
+  background: #fff;
+  font-size: 14px;
+}
+.ad-links-box .ad-links a:hover {
+  text-decoration: none;
+}
+.ad-links-box .ad-links a span {
+  color: var(--ink);
+  font-size: 14px;
+}
+.ad-links a em {
+  flex: none;
+  font-style: normal;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+  color: #0b5e57;
+  background: var(--accent-soft);
+}
+.ad-links a.k-res em {
+  color: #2c5bc5;
+  background: #eaf0fc;
+}
+.ad-links a.k-etc em {
+  color: var(--ink-soft);
+  background: var(--gray-soft);
+}
+.ad-links a.k-off {
+  border-color: var(--mint-line);
+}
 .ad-intro {
   background: var(--surface-soft);
   border-radius: 14px;
@@ -1967,4 +2009,74 @@ body:has(#pane-edit:not([hidden]) .ade-bar) .add-fab {
   right: 0;
   top: 0;
   margin: 0;
+}
+
+/* 작품별 모아보기 링크 (업데이트 4, 12/29) */
+.ad-work-link {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: #0b5e57;
+  font-size: 13.5px;
+  font-weight: 800;
+}
+.ad-work-link:hover {
+  background: #d3f1eb;
+}
+
+/* 특전 · 굿즈 소진 (업데이트 5, 12/29) */
+.sold-marks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.sold-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #fdecee;
+  color: #c0313f;
+  font-size: 13.5px;
+  font-weight: 800;
+}
+.sold-mark small {
+  font-size: 12px;
+  font-weight: 600;
+  color: #9b3a44;
+}
+.sold-report {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+.sold-btn {
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.sold-btn:hover:not(:disabled) {
+  border-color: #c0313f;
+  color: #c0313f;
+}
+.sold-btn:disabled {
+  opacity: 0.6;
+  cursor: default;
 }

@@ -63,6 +63,14 @@ export function weekday(ymd: string): string {
   return WEEKDAYS[toUTCDate(ymd).getUTCDay()];
 }
 
+/** 이번 주말 [토, 일] (오늘이 토요일이면 오늘~내일, 일요일이면 어제~오늘). '이번 주말' 버튼 (12/29) */
+export function weekendOf(today: string): [string, string] {
+  const dow = toUTCDate(today).getUTCDay();
+  const shift = (n: number) => new Date(toUTCDate(today).getTime() + n * 86400000).toISOString().slice(0, 10);
+  const sat = dow === 0 ? shift(-1) : shift(6 - dow);
+  return [sat, shift(dow === 0 ? 0 : 7 - dow)];
+}
+
 /** 이번 주 일요일 (오늘이 일요일이면 오늘) */
 export function thisSunday(today: string): string {
   const dow = toUTCDate(today).getUTCDay();
@@ -451,6 +459,36 @@ export function hostOf(url: string): string {
   }
 }
 
+// ---- 참고 웹사이트 갈래 (12/29 최종 프로젝트 업데이트 1: 상세 위쪽에 '공식 → 예약 → 기타' 순서) ----
+export type LinkKind = "공식" | "예약" | "기타";
+const RESERVE_HOSTS = [
+  "booking.naver.com", "ticket.yes24.com", "nol.yanolja.com", "nol.interpark.com", "tickets.interpark.com",
+  "ticket.interpark.com", "ticket.melon.com", "tablemanager.io", "catchtable.co.kr", "popply.co.kr", "forms.gle",
+  "ticketlink.co.kr",
+];
+const OTHER_HOSTS = [
+  "recal.kr", "blog.naver.com", "cafe.naver.com", "tistory.com", "namu.wiki", "kdpress.co.kr", "news.naver.com",
+  "youtube.com", "youtu.be",
+];
+const hostIn = (host: string, list: string[]) => list.some((h) => host === h || host.endsWith("." + h));
+
+/** 링크 하나의 갈래: 예약 사이트 · 모음 · 블로그 · 뉴스는 각각 '예약' · '기타', 나머지(공식 X · 인스타 · 매장 사이트)는 '공식' */
+export function linkKind(url: string): LinkKind {
+  const host = hostOf(url).toLowerCase();
+  if (hostIn(host, RESERVE_HOSTS) || (host === "docs.google.com" && url.includes("/forms"))) return "예약";
+  if (hostIn(host, OTHER_HOSTS)) return "기타";
+  return "공식";
+}
+
+const KIND_ORDER: LinkKind[] = ["공식", "예약", "기타"];
+/** '공식 → 예약 → 기타' 순서로 (같은 갈래 안에서는 저장된 순서 그대로) */
+export function groupLinks(links: string[]): { url: string; kind: LinkKind }[] {
+  return links
+    .map((url, i) => ({ url, kind: linkKind(url), i }))
+    .sort((a, b) => KIND_ORDER.indexOf(a.kind) - KIND_ORDER.indexOf(b.kind) || a.i - b.i)
+    .map(({ url, kind }) => ({ url, kind }));
+}
+
 // ---- 그 밖의 앱 규칙 ----
 
 /** 파이썬 sorted() 와 같은 글자 코드 순 비교 (앱과 같은 순서: 영문 대문자 → 한글) */
@@ -467,6 +505,17 @@ export function isReserve(p: Pick<Popup, "tags" | "goods">): boolean {
 export function workKey(text: string): string {
   return (text || "").toLowerCase().replace(/[^0-9a-z가-힣ぁ-んァ-ン一-龥]/g, "");
 }
+
+/** 같은 작품인지 (상세 '비슷한 팝업' 과 같은 규칙: 같은 이름이거나, 3글자 넘게 서로 포함) — 작품별 모아보기 (12/29) */
+export function sameWork(a: string, b: string): boolean {
+  const x = workKey(a);
+  const y = workKey(b);
+  if (x.length < 2 || !y) return false;
+  return x === y || (Math.min(x.length, y.length) >= 3 && (x.includes(y) || y.includes(x)));
+}
+
+/** 작품별 모아보기 주소 */
+export const workHref = (work: string) => `/work/${encodeURIComponent(work.trim())}`;
 
 /** 카카오맵에서 위치 열기 (앱 _map_link 와 같은 규칙) */
 export function mapLink(p: Pick<Popup, "name" | "lat" | "lng" | "address">): string {

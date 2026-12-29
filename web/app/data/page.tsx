@@ -13,6 +13,7 @@ import { AxRefresh, AxWeek } from "@/components/admin/AxClient";
 import AxHome from "@/components/admin/AxHome";
 import { AxMembers, AxNoticesPage, AxRaw, AxRequests, AxUsage } from "@/components/admin/AxPages";
 import AxPopups from "@/components/admin/AxPopups";
+import AxSoldout from "@/components/admin/AxSoldout";
 import { AX_PAGES, AxNav } from "@/components/admin/AxShell";
 import Survey, { SURVEY_VIEWS } from "@/components/admin/Survey";
 
@@ -134,6 +135,7 @@ export default async function DataPage({ searchParams }: Props) {
   } else if (tab === "board") page = <AxPopups cafes={cafes} mon={mon} today={today} sp={sp} href={href} weekNav={weekNav} />;
   else if (tab === "usage") page = <AxUsage members={members} cafes={cafes} mon={mon} today={today} weekNav={weekNav} />;
   else if (tab === "requests") page = <AxRequests reqs={reqs} cafes={cafes} sp={sp} href={href} />;
+  else if (tab === "soldout") page = <AxSoldout cafes={cafes} />;
   else if (tab === "notices") page = <AxNoticesPage cafes={cafes} today={today} />;
   else if (tab === "members") page = <AxMembers members={members} sp={sp} href={href} />;
   else if (tab === "raw") page = <AxRaw sp={sp} href={href} supabaseUrl={supabaseDashboardUrl()} />;

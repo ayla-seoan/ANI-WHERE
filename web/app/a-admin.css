@@ -2360,3 +2360,45 @@ a.ax-kcard:hover {
 .ax-hist {
   min-width: 760px;
 }
+
+/* 소진 제보 (업데이트 5, 12/29) */
+.ax-sold {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.ax-sold li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--surface-soft, #f6faf9);
+}
+.ax-sold li > div {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.ax-sold strong {
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.ax-sold strong a {
+  color: var(--accent-deep, #0b5e57);
+}
+.ax-sold small {
+  font-size: 12px;
+  color: var(--ink-soft, #6b7672);
+}
+.ax-sold-btns {
+  display: inline-flex;
+  gap: 6px;
+  min-width: 150px;
+  justify-content: flex-end;
+}

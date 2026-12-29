@@ -1,5 +1,6 @@
 import { Ad, CoupangBanner } from "@/components/ads/Ad";
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getPopup, getPopupData } from "@/lib/data";
 import {
@@ -7,14 +8,17 @@ import {
   daysBetween,
   detailSpan,
   detailState,
+  groupLinks,
   hostOf,
   isReserve,
   mapLink,
   periodText,
   regionColor,
+  sameWork,
   stateOf,
   todayKST,
   toItem,
+  workHref,
   workKey,
   type Popup,
 } from "@/lib/popup";
@@ -27,6 +31,8 @@ import SideTabs from "@/components/detail/SideTabs";
 import EditPanel, { type EditData } from "@/components/detail/EditPanel";
 import ShareButtons from "@/components/detail/ShareButtons";
 import BookmarkButton from "@/components/member/BookmarkButton";
+import SoldoutReport from "@/components/detail/SoldoutReport";
+import { soldoutOf } from "@/lib/server/soldout";
 import RememberRecent from "@/components/member/RememberRecent";
 import { displayName } from "@/lib/server/auth";
 import { threadsFor } from "@/lib/server/member";
@@ -144,7 +150,7 @@ export default async function PopupPage({ params }: Props) {
   const { id } = await params;
   if (!validId(id)) notFound();
   // 속도 (11/19): 팝업 목록 · 로그인 회원을 함께 읽는다 (예전엔 차례로)
-  const [{ popups }, me] = await Promise.all([getPopupData(), getMe()]);
+  const [{ popups }, me, sold] = await Promise.all([getPopupData(), getMe(), soldoutOf(id)]);
   const p = popups.find((x) => x.id === id);
   if (!p) notFound();
 
@@ -210,6 +216,8 @@ export default async function PopupPage({ params }: Props) {
   const rated = threads.filter((t) => t.post.kind === "다녀온 후기" && t.post.rating).map((t) => t.post.rating as number);
   const avg = rated.length ? Math.round((rated.reduce((a, b) => a + b, 0) / rated.length) * 10) / 10 : 0;
   const sims = similar(p, popups, today);
+  // 작품별 모아보기 (업데이트 4): 이 작품의 지금 열린 · 예정 팝업이 2곳 넘으면 제목 아래 링크
+  const workCount = popups.filter((r) => sameWork(p.work, r.work) && r.start && r.end && r.end >= today).length;
   const near = nearby(p, popups, today);
   const title = `${p.work} · ${p.name}`;
   // 일정 칸 둘째 줄: 남은 날 (운영 시간은 데이터에 없어서 넣지 않는다)
@@ -252,6 +260,11 @@ export default async function PopupPage({ params }: Props) {
             <BookmarkButton cafeId={p.id} variant="detail" />
           </div>
           {p.characters && <div className="ad-chars">{p.characters}</div>}
+          {workCount >= 2 && (
+            <Link href={workHref(p.work)} className="ad-work-link" prefetch={false}>
+              {p.work} 팝업 {workCount}곳 모아보기 ›
+            </Link>
+          )}
           {rated.length > 0 && (
             <div className="ad-avg">
               <span className="ad-stars" aria-hidden>
@@ -288,12 +301,41 @@ export default async function PopupPage({ params }: Props) {
               </span>
             </div>
           </div>
+          {p.links.length > 0 && (
+            // 업데이트 1 (12/29): 공식 공지를 아래 '참고 웹사이트' 칸에서 이 자리로 올리고 '공식 → 예약 → 기타' 순서로
+            <div className="ad-box ad-links-box" role="group" aria-label="공식 공지 · 예약">
+              <OpenIcon />
+              <div>
+                <strong>공식 공지 · 예약</strong>
+                <div className="ad-links" data-ev="link" data-cafe={p.id}>
+                  {groupLinks(p.links).map(({ url, kind }) => (
+                    <a key={url} href={url} target="_blank" rel="noopener noreferrer nofollow" className={`k-${kind === "공식" ? "off" : kind === "예약" ? "res" : "etc"}`}>
+                      <em>{kind}</em>
+                      <span>{hostOf(url)}</span>
+                    </a>
+                  ))}
+                </div>
+              </div>
+            </div>
+          )}
         </section>
 
         <section className="ad-sec" aria-labelledby="ad-gift-h">
           <h2 id="ad-gift-h" className="ad-h2">
             혜택
           </h2>
+          {(sold["특전"] || sold["굿즈"]) && (
+            // 업데이트 5 (12/29): 회원 제보 → 운영자가 확인한 소진만 표시
+            <div className="sold-marks">
+              {(["특전", "굿즈"] as const)
+                .filter((k) => sold[k])
+                .map((k) => (
+                  <span key={k} className="sold-mark">
+                    {k} 소진 <small>운영자 확인 · {sold[k]!.slice(5).replace("-", ".")}</small>
+                  </span>
+                ))}
+            </div>
+          )}
           {groups.some(([, xs]) => xs.length) ? (
             <ul className="ad-chips">
               {groups.flatMap(([name, xs]) =>
@@ -308,23 +350,8 @@ export default async function PopupPage({ params }: Props) {
           ) : (
             <div className="ad-none">등록된 특전·굿즈가 없어요</div>
           )}
+          <SoldoutReport cafeId={p.id} kinds={(["특전", "굿즈"] as const).filter((k) => (k === "특전" ? p.perks : p.goods).length && !sold[k])} />
         </section>
-
-        {p.links.length > 0 && (
-          <section className="ad-sec" aria-labelledby="ad-link-h">
-            <h2 id="ad-link-h" className="ad-h2">
-              참고 웹사이트
-            </h2>
-            <div className="ad-links" data-ev="link" data-cafe={p.id}>
-              {p.links.map((u) => (
-                <a key={u} href={u} target="_blank" rel="noopener noreferrer nofollow">
-                  <span>{hostOf(u)}</span>
-                  <OpenIcon />
-                </a>
-              ))}
-            </div>
-          </section>
-        )}
 
         {p.intro && (
           <section className="ad-sec" aria-labelledby="ad-intro-h">
