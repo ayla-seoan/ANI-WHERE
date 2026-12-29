@@ -444,42 +444,8 @@
   background: #fff;
   box-shadow: 0 0 0 2px var(--accent);
 }
-/* 마우스를 올렸을 때만 보이는 겹침 판 (캐릭터 · 주소 · 특전). 터치 기기에서는 띄우지 않는다 */
-.bc-over {
-  display: none;
-}
+/* 마우스를 올리면 테두리 · 그림자만 (12/29: 어두운 겹침 판 없앰) */
 @media (hover: hover) and (pointer: fine) {
-  .bc-over {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    z-index: 1;
-    display: flex;
-    flex-direction: column;
-    gap: 1px;
-    padding: 40px 12px 54px;
-    background: linear-gradient(transparent, rgba(31, 42, 39, 0.86) 45%);
-    color: #fff;
-    font-size: 12px;
-    line-height: 1.6;
-    opacity: 0;
-    visibility: hidden;
-    transition:
-      opacity 0.15s ease,
-      visibility 0.15s;
-  }
-  .bc-over span {
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-    overflow: hidden;
-  }
-  .bc:hover .bc-over,
-  .bc:focus-within .bc-over {
-    opacity: 1;
-    visibility: visible;
-  }
   .bc:hover .bc-poster,
   .bc:focus-within .bc-poster {
     border-color: var(--accent);
