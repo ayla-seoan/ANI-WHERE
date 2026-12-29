@@ -1553,6 +1553,108 @@
   font-size: 13px;
   color: var(--ink-soft, #5f6b68);
 }
+/* 후기가 없을 때 (12/29 D안): 흐린 카드 + 가운데 안내 상자 */
+.ah-fd-empty {
+  position: relative;
+}
+.ah-fd-ghost .g-hero {
+  display: block;
+  height: 180px;
+  background: #f0f4f2;
+}
+.ah-fd-ghost .g-in {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px 18px 20px;
+}
+.ah-fd-ghost b,
+.ah-fd-grow b {
+  display: block;
+  height: 12px;
+  border-radius: 6px;
+  background: #e9eeec;
+}
+.ah-fd-emsg {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(255, 255, 255, 0.55);
+}
+.ah-fd-emsg > div {
+  background: #fff;
+  border-radius: 18px;
+  padding: 18px 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+  box-shadow: 0 8px 24px rgba(15, 60, 50, 0.12);
+}
+.ah-fd-emsg strong {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--ink);
+}
+.ah-fd-emsg span {
+  font-size: 13px;
+  color: var(--ink-soft, #5f6b68);
+}
+.ah-fd-emsg a {
+  margin-top: 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: #0f766e;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.ah-fd-emsg a:hover {
+  background: #0b5e57;
+}
+.ah-fd-emsg svg {
+  width: 18px;
+  height: 18px;
+}
+.ah-fd-ghostline {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.ah-fd-grow {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  opacity: 0.7;
+}
+.ah-fd-grow i {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: #e9eeec;
+  flex: none;
+}
+.ah-fd-grow > span {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+.ah-fd-grow b:first-child {
+  width: 60%;
+}
+.ah-fd-grow b:last-child {
+  width: 90%;
+}
 @media (max-width: 900px) and (min-width: 641px) {
   .ah-fd {
     grid-template-columns: minmax(0, 1fr);
