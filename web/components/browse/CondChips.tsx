@@ -16,6 +16,8 @@ export function condChips(cond: Cond, withArea = false): { key: string; label: s
       label: `${Number(cond.day.slice(5, 7))}.${Number(cond.day.slice(8, 10))} (${weekday(cond.day)})`,
       patch: { day: "" },
     });
+  // 리스트는 '이번 주말' 버튼이 켜짐을 보여 주므로 지도(withArea)에서만 칩으로
+  if (withArea && cond.weekend) out.push({ key: "weekend", label: "이번 주말", patch: { weekend: false } });
   if (cond.work) out.push({ key: "work", label: `작품: ${cond.work}`, patch: { work: "" } });
   if (cond.reserve) out.push({ key: "reserve", label: "사전예약 팝업만", patch: { reserve: false }, res: true });
   return out;

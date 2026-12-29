@@ -1,7 +1,7 @@
 // 화면 이벤트 보내기 (브라우저 쪽). /api/ev 가 014_events 에 쌓는다.
 //  - anon: 이 브라우저의 무작위 번호 (localStorage, 이름 · 연락처와 무관)
 //  - sess: 탭을 연 동안의 무작위 번호, t0: 그 탭의 첫 화면이 열린 시각 (sessionStorage)
-type EvName = "detail_view" | "link_official" | "calendar_open" | "bookmark_on";
+type EvName = "detail_view" | "link_official" | "calendar_open" | "bookmark_on" | "work_open";
 
 function rid(): string {
   try {

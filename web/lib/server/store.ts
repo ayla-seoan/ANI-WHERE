@@ -43,6 +43,8 @@ export const HEADERS: Record<string, string[]> = {
   blog_checks: [...BASE, "cafe_id", "day", "found"],
   // 014_events (화면 이벤트 기록 — 이름 · 연락처 없이 무작위 번호만, 12/28)
   events: [...BASE, "name", "anon", "sess", "cafe_id", "path", "ms"],
+  // 015_soldout (특전 · 굿즈 소진 제보 → 관리자 확인, 12/29)
+  soldout: [...BASE, "cafe_id", "kind", "reporter", "reporter_nick", "decision", "decided_at"],
 };
 const FLOATS = new Set(["lat", "lng"]); // DB 는 double precision (빈칸 ↔ null)
 const INTS = new Set(["revision", "calls", "ms"]); // DB 는 integer

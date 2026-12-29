@@ -7,7 +7,7 @@ import { getMe } from "@/lib/server/session";
 //  - 관리자 · 검색 로봇은 세지 않는다. 저장이 실패해도 화면에는 아무 영향이 없다 (항상 204).
 export const dynamic = "force-dynamic";
 
-const EVENTS = new Set(["detail_view", "link_official", "calendar_open", "bookmark_on"]);
+const EVENTS = new Set(["detail_view", "link_official", "calendar_open", "bookmark_on", "work_open"]);
 const ID = /^[a-z0-9-]{8,40}$/;
 const CAFE = /^[\w-]{0,64}$/;
 const BOT = /bot|crawl|spider|slurp|preview|headless|lighthouse/i;

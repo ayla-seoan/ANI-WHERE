@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { goLogin, useMember } from "../member/MemberContext";
-import type { Item } from "@/lib/popup";
+import { weekendOf, type Item } from "@/lib/popup";
 import { BookmarkIcon, ChatIcon, CloseIcon, HelpIcon } from "../Icons";
 import FilterBar from "./FilterBar";
 import AreaPicker from "./AreaPicker";
@@ -68,6 +68,8 @@ export default function ListView({ items, today, ad }: { items: Item[]; today: s
     setN((k) => k + LIST_PAGE);
   };
   const act = activeCount(cond);
+  const [sat, sun] = weekendOf(today);
+  const weekendLabel = `${Number(sat.slice(5, 7))}.${Number(sat.slice(8, 10))}~${Number(sun.slice(5, 7))}.${Number(sun.slice(8, 10))}`;
   // 물어보기 '+N건 더보기 · 리스트로 보기': 다른 조건은 풀고 그 답의 팝업만 (앱 _ask_show_all)
   const showAll = (ids: string[], label: string) => {
     set({ ...EMPTY, sort: cond.sort, ids, askLabel: label });
@@ -126,7 +128,16 @@ export default function ListView({ items, today, ad }: { items: Item[]; today: s
                 onClick={toggleFavOnly}
               >
                 <BookmarkIcon />
-                북마크
+                북마크만
+              </button>
+              {/* 업데이트 3 (12/29): '이번 주말' 한 번에 — 토 · 일 중 하루라도 열린 곳. 지역은 바로 옆 '지역 고르기' 로 */}
+              <button
+                type="button"
+                className={`weekend-btn${cond.weekend ? " on" : ""}`}
+                aria-pressed={cond.weekend}
+                onClick={() => set({ weekend: !cond.weekend, day: "" })}
+              >
+                이번 주말 <small>{weekendLabel}</small>
               </button>
               {/* 앱 목록 위 '지역 고르기' 칸. 필터 상자의 지역과 같은 값 */}
               <AreaPicker variant="chip" value={cond.area} areas={areas} onChange={(v) => set({ area: v })} />

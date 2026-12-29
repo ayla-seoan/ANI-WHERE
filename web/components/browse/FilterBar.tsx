@@ -90,10 +90,22 @@ export default function FilterBar({
               type="date"
               className={cond.day ? "on" : undefined}
               value={cond.day}
-              onChange={(e) => set({ day: e.target.value })}
+              onChange={(e) => set({ day: e.target.value, weekend: false })}
               aria-label="이 날짜에 진행 중인 곳만"
             />
           </label>
+          <div className="fld">
+            <span className="flabel">주말</span>
+            {/* 업데이트 3 (12/29): 날짜 두 번 고르지 않고 '이번 주말' 한 번에 (지도 · 리스트 공통) */}
+            <button
+              type="button"
+              className={`weekend-btn f${cond.weekend ? " on" : ""}`}
+              aria-pressed={cond.weekend}
+              onClick={() => set({ weekend: !cond.weekend, day: "" })}
+            >
+              이번 주말
+            </button>
+          </div>
           <div className="fld freset">
             <button type="button" className="btn-reset" onClick={reset}>
               초기화

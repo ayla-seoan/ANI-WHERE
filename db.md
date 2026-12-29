@@ -237,7 +237,16 @@ append-only 의 두 번째 예외 (첫 번째는 009 탈퇴 회원 파기). 사�
 `events` 표 — 최종 프로젝트(업데이트 1~3)의 **출시 전 1주 vs 출시 후 2주**를 같은 기준으로 재려고 공개 웹의 화면 이벤트를 쌓는다.
 
 - 쓰는 곳: 웹 `app/api/ev/route.ts` 하나 (서버, anon 키). 브라우저는 `lib/ev.ts` 로 보내고, `components/EvTracker.tsx`(상세 · 캘린더 · 참고 웹사이트)와 `MemberContext`(북마크 저장 성공)가 부른다.
-- 칸: `name`(detail_view · link_official · calendar_open · bookmark_on) · `anon`(브라우저 무작위 번호) · `sess`(탭 무작위 번호) · `cafe_id` · `path` · `ms`(그 탭의 첫 화면부터 걸린 시간, 상세 열기에만).
+- 칸: `name`(detail_view · link_official · calendar_open · bookmark_on · work_open(12/29)) · `anon`(브라우저 무작위 번호) · `sess`(탭 무작위 번호) · `cafe_id` · `path` · `ms`(그 탭의 첫 화면부터 걸린 시간, 상세 열기에만).
 - 이름 · 연락처 · IP · 회원 번호는 넣지 않는다. 관리자와 검색 로봇은 세지 않는다. 저장이 실패해도 화면에는 영향이 없다(항상 204).
 - 지표 계산은 `common/stats.event_metrics` 한곳, 기록은 `python scripts/event_report.py --since … --until … --save` → `docs/event-log.md`.
 - append-only (anon 은 SELECT·INSERT 만).
+
+## 18. 특전 · 굿즈 소진 제보 (015, 12/29)
+
+`soldout` 표 — 최종 프로젝트 업데이트 5. 회원이 상세의 '특전 소진 제보' · '굿즈 소진 제보' 를 누르면 `pending`, 관리자(`/data?tab=soldout`)가 확인하면 `approved` 로 상세 혜택 칸에 '특전 소진' · '굿즈 소진' 이 붙는다.
+
+- entry_id = `<팝업 번호>:perk` · `<팝업 번호>:goods` (한 팝업 · 한 갈래에 하나). 거부(`rejected`) · 표시 끄기(`cleared`) 도 새 행.
+- 칸: `cafe_id` · `kind`(특전/굿즈) · `reporter`(회원 번호) · `reporter_nick` · `decision` · `decided_at`.
+- 삭제 요청(`del_requests`)과 표를 나눈 까닭: 앱 관리자 화면이 del_requests 승인을 '게시글 삭제' 로 처리해서, 섞이면 팝업이 지워질 수 있다.
+- 쓰는 곳: 웹 `lib/server/soldout.ts` · `app/soldout-actions.ts` (서버, anon 키). append-only (anon 은 SELECT·INSERT 만).

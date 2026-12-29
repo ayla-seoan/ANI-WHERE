@@ -1,15 +1,15 @@
 "use client";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { avatarUrl } from "@/lib/avatar";
 import { CloseIcon, SearchIcon } from "./Icons";
 import Bell, { type BellData } from "./member/Bell";
-import { useMember } from "./member/MemberContext";
+import { goLogin, useMember } from "./member/MemberContext";
 import GnbMotion from "./GnbMotion";
 
 // 앱(Streamlit) 상단 메뉴바와 같은 모양: 연민트 바탕 + 아래 둥근 모서리, 왼쪽 로고, 가운데 탭 (홈 · 지도로 보기 · 리스트로 보기
-// · 회원이면 내 캘린더). 오른쪽: 검색(지도·리스트) · 알림(회원) · 관리자(관리자 회원, 앱의 관리자 화면으로) · 로그인 / 프로필 사진.
+// · 내 캘린더, 손님은 누르면 로그인 안내). 오른쪽: 검색(지도·리스트) · 알림(회원) · 관리자(관리자 회원, 앱의 관리자 화면으로) · 로그인 / 프로필 사진.
 const TABS = [
   { href: "/", label: "홈", short: "홈" },
   { href: "/map", label: "지도로 보기", short: "지도" },
@@ -37,7 +37,9 @@ export default function Gnb({ bell }: { bell: BellData | null }) {
     if (now) setFilters(now === "1");
     return () => window.removeEventListener("aw:filters-state", f);
   }, []);
-  const tabs = me ? [...TABS, { href: "/calendar", label: "내 캘린더", short: "캘린더" }] : TABS;
+  const router = useRouter();
+  // 업데이트 2 (12/29): '내 캘린더' 탭을 손님에게도 보인다 (어디 있는지 몰라 못 찾음 5번). 손님이 누르면 로그인 안내로
+  const tabs = [...TABS, { href: "/calendar", label: "내 캘린더", short: "캘린더" }];
 
   return (
     <header className="gnb-wrap">
@@ -46,13 +48,21 @@ export default function Gnb({ bell }: { bell: BellData | null }) {
         <Link href="/" className="gnb-logo" aria-label="ANI:WHERE 홈">
           <img src="/logo_sm.webp" alt="ANI:WHERE" width={186} height={52} />
         </Link>
-        <nav className={`gnb-tabs${me ? " four" : ""}`} aria-label="주요 메뉴">
+        <nav className="gnb-tabs four" aria-label="주요 메뉴">
           {tabs.map((t) => (
             <Link
               key={t.href}
               href={t.href}
               className={on === t.href ? "on" : undefined}
               aria-current={on === t.href ? "page" : undefined}
+              onClick={
+                !me && t.href === "/calendar"
+                  ? (e) => {
+                      e.preventDefault();
+                      goLogin(router, "로그인하면 북마크한 팝업이 내 캘린더에 날짜별로 모여요.", "/calendar");
+                    }
+                  : undefined
+              }
             >
               {/* 모바일은 짧은 이름 (A-Mobile: 홈 · 지도 · 리스트 · 캘린더) */}
               <span className="pc-only">{t.label}</span>

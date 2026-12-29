@@ -207,6 +207,48 @@
   line-height: 1;
   white-space: nowrap;
 }
+/* 업데이트 3 (12/29): '북마크만' 스위치를 키우고 '이번 주말' 버튼을 옆에 */
+.tool-chips .fav-only,
+.weekend-btn {
+  height: 44px;
+  padding: 0 18px;
+  font-size: 14.5px;
+  font-weight: 800;
+  border-width: 2px;
+}
+.tool-chips .fav-only svg {
+  width: 18px;
+  height: 18px;
+}
+.weekend-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  border-radius: 999px;
+  border-style: solid;
+  border-color: var(--line);
+  background: #fff;
+  color: var(--ink);
+  font-family: inherit;
+  cursor: pointer;
+}
+.weekend-btn small {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+.weekend-btn:hover {
+  border-color: var(--accent);
+}
+.weekend-btn.on {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: #0b5e57;
+}
+.weekend-btn.on small {
+  color: #0b5e57;
+}
 .fav-only svg {
   width: 16px;
   height: 16px;
@@ -1516,4 +1558,45 @@
   .dn-empty {
     background: var(--surface-soft);
   }
+}
+
+/* 작품별 모아보기 (/work/[name], 업데이트 4) */
+.work-page .bc-grid {
+  margin-top: 16px;
+}
+.work-ended {
+  margin-top: 36px;
+}
+.work-ended ul {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.work-ended a {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--surface-soft);
+  color: var(--ink);
+  font-size: 14px;
+}
+.work-ended a span {
+  flex: none;
+  color: var(--ink-soft);
+}
+.work-ended a:hover b {
+  color: var(--accent-deep);
+}
+.work-more {
+  margin-top: 28px;
+  font-size: 14px;
+}
+.work-more a {
+  color: var(--accent-deep);
+  font-weight: 700;
 }

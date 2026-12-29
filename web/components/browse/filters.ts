@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
-import { matchQuery, type Item } from "@/lib/popup";
+import { matchQuery, weekendOf, type Item } from "@/lib/popup";
 
 // 리스트로 보기 · 지도로 보기가 함께 쓰는 검색 조건 (앱 page_map 의 검색 · 지역 · 진행여부 · 날짜 + 홈에서 넘어온 작품·사전예약).
 // 주소창(?q=&area=&span=&day=&work=&reserve=&sort=)과 맞춰 두어, 상세에서 뒤로 오거나 링크를 공유해도 조건이 남는다.
@@ -22,6 +22,8 @@ export type Cond = {
   day: string; // YYYY-MM-DD 또는 ''
   work: string; // 홈 '특전 있는 작품들' 에서 넘어온 작품 ('' = 전체)
   reserve: boolean; // 홈 '사전예약 팝업' 더보기
+  /** '이번 주말' 버튼 (업데이트 3, 12/29): 이번 토 · 일 중 하루라도 열려 있는 곳 */
+  weekend: boolean;
   sort: SortKey;
   /** 물어보기 '더보기 · 리스트로 보기': 그 답에서 찾은 팝업만 (다른 조건 대신, 앱 ask_only) */
   ids: string[];
@@ -35,6 +37,7 @@ export const EMPTY: Cond = {
   day: "",
   work: "",
   reserve: false,
+  weekend: false,
   sort: "new",
   ids: [],
   askLabel: "",
@@ -52,6 +55,7 @@ function fromURL(): Cond {
     day: /^\d{4}-\d{2}-\d{2}$/.test(day) ? day : "",
     work: (sp.get("work") || "").slice(0, 80),
     reserve: sp.get("reserve") === "1",
+    weekend: sp.get("weekend") === "1",
     sort: SORTS.some((s) => s.key === sort) ? (sort as SortKey) : EMPTY.sort,
     ids: (sp.get("ids") || "")
       .split(",")
@@ -69,6 +73,7 @@ function toQuery(c: Cond): string {
   if (c.day) sp.set("day", c.day);
   if (c.work) sp.set("work", c.work);
   if (c.reserve) sp.set("reserve", "1");
+  if (c.weekend) sp.set("weekend", "1");
   if (c.sort !== EMPTY.sort) sp.set("sort", c.sort);
   if (c.ids.length) {
     sp.set("ids", c.ids.join(","));
@@ -105,7 +110,7 @@ export function useCond() {
 
 /** 걸린 조건 수 (모바일 필터 버튼 옆 숫자) */
 export function activeCount(c: Cond): number {
-  return [!!c.q.trim(), !!c.area, c.span !== EMPTY.span, !!c.day, !!c.work, c.reserve].filter(Boolean).length;
+  return [!!c.q.trim(), !!c.area, c.span !== EMPTY.span, !!c.day, !!c.work, c.reserve, c.weekend].filter(Boolean).length;
 }
 
 /** 앱 _filter_view 와 같은 규칙 */
@@ -121,6 +126,10 @@ export function applyCond(items: Item[], c: Cond, today: string, opts: { area?: 
     if (c.span === "예정" && !(p.start > today)) return false;
     if (c.span === "진행중" && !(p.start <= today && p.end >= today)) return false;
     if (c.day && !(p.start <= c.day && c.day <= p.end)) return false;
+    if (c.weekend) {
+      const [sat, sun] = weekendOf(today);
+      if (!(p.start <= sun && p.end >= sat)) return false;
+    }
     if (c.work && p.work !== c.work) return false;
     if (c.reserve && !(p.reserve && p.start > today)) return false;
     if (opts.area !== false && c.area && !c.area.split(",").includes(p.area)) return false;
