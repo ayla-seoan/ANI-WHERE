@@ -12,8 +12,11 @@ import sys
 from datetime import date
 from pathlib import Path
 
+from dotenv import load_dotenv
+
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
+load_dotenv(ROOT / ".env")  # 이게 없으면 STORAGE_MODE 를 못 읽어 로컬(0건)을 센다 (12/30 발견)
 
 from common import stats  # noqa: E402
 from common.storage import Storage  # noqa: E402
@@ -29,6 +32,8 @@ def main() -> None:
     args = ap.parse_args()
 
     st = Storage(worksheet="events", headers=stats.EVENT_HEADERS)
+    if st.mode != "supabase":
+        print(f"주의: 저장소가 {st.mode} 예요. 운영 기록이 아니라 이 컴퓨터의 기록을 셉니다.")
     if st.fallback_reason:
         print(f"events 표를 못 읽었어요: {st.fallback_reason}")
     m = stats.event_metrics(st.all_rows(), args.since, args.until)
