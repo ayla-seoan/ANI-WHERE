@@ -3759,7 +3759,7 @@ svg {
     transform: scale(1);
   }
 }
-/* 젤리: 로고 · 검색 · 알림 · 마이페이지(로그인) — 흰 바탕이 생기며 살짝 기울었다 통통 (모양은 그대로) */
+/* 로고 · 검색 · 알림 · 마이페이지(로그인) — 올리면 흰 바탕이 생긴다 */
 .gnb-search,
 .gnb-bell,
 .gnb-me,
@@ -3791,30 +3791,7 @@ svg {
   opacity: 1;
   transform: scale(1);
 }
-.gnb-search.gnb-jelly,
-.gnb-bell.gnb-jelly,
-.gnb-me.gnb-jelly,
-.gnb-login.gnb-jelly,
-.gnb-admin.gnb-jelly {
-  animation: gnbJellyIc 0.7s both;
-}
-@keyframes gnbJellyIc {
-  0% {
-    transform: rotate(0) scale(1);
-  }
-  22% {
-    transform: rotate(-10deg) scale(1.16);
-  }
-  45% {
-    transform: rotate(7deg) scale(0.94);
-  }
-  68% {
-    transform: rotate(-3deg) scale(1.04);
-  }
-  100% {
-    transform: none;
-  }
-}
+/* 12/30: 검색 · 알림 · 관리자 · 마이페이지 · 로그인은 올려도 흔들리지 않는다 (흰 바탕만 생김). 로고만 젤리 */
 .gnb-logo.gnb-jelly {
   animation: gnbJellyLogo 0.8s both;
 }

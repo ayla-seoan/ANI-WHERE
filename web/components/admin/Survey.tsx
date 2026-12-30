@@ -283,14 +283,7 @@ function Improve({ rows }: { rows: SurveyRow[] }) {
 }
 
 /** 4차 (12/30 새 폼): 예전 설문과 같은 과업 4개는 1차 · 2차 옆에, 새로 넣은 할 일은 따로 */
-function Fourth({ rows, rows4, error4, linked }: { rows: SurveyRow[]; rows4: SurveyRow[]; error4: string; linked: boolean }) {
-  if (!linked)
-    return (
-      <Note icon={<IcLinkOff />}>
-        4차 응답 시트가 아직 연결되지 않았어요. Vercel 환경변수에 <code>SURVEY4_SHEET_ID</code> 를 넣어 주세요 (4차 폼 응답 시트
-        주소의 /d/ 와 /edit 사이 글자). 시트는 &apos;링크가 있는 모든 사용자 · 보기&apos; 로 공유해야 읽을 수 있어요.
-      </Note>
-    );
+function Fourth({ rows, rows4, error4 }: { rows: SurveyRow[]; rows4: SurveyRow[]; error4: string }) {
   if (error4) return <Note kind="warn">{error4}</Note>;
   if (!rows4.length)
     return (
@@ -523,14 +516,12 @@ export default function Survey({
   check,
   rows4 = [],
   error4 = "",
-  linked4 = false,
   error,
   view,
   viewHref,
 }: {
   rows4?: SurveyRow[];
   error4?: string;
-  linked4?: boolean;
   sheetId: string;
   rows: SurveyRow[];
   check?: SurveyCheck;
@@ -596,7 +587,7 @@ export default function Survey({
               {view === "improve" ? (
                 <Improve rows={rows} />
               ) : view === "4" ? (
-                <Fourth rows={rows} rows4={rows4} error4={error4} linked={linked4} />
+                <Fourth rows={rows} rows4={rows4} error4={error4} />
               ) : (
                 (() => {
                   const ver = view === "1" ? "1차" : "2차";

@@ -7,7 +7,7 @@ import { isAdmin } from "@/lib/server/auth";
 import { getMe } from "@/lib/server/session";
 import { SURVEY_FORM_TABS, survey4Rows, surveyVerify } from "@/lib/server/stats";
 import { current, rows, type Row } from "@/lib/server/store";
-import { survey4SheetId, surveyRows, surveySheetId } from "@/lib/server/survey";
+import { SURVEY4_TAB, surveyRows, surveySheetId } from "@/lib/server/survey";
 import { IcLogin } from "@/components/admin/AdminIcons";
 import { AxRefresh, AxWeek } from "@/components/admin/AxClient";
 import AxHome from "@/components/admin/AxHome";
@@ -169,9 +169,8 @@ async function SurveyTab({ view, href }: { view?: string; href: (p: SP) => strin
     ),
   );
   const { rows: sv, check } = surveyVerify(all, forms);
-  // 4차 폼 응답 시트 (12/30): 따로 읽어 2차와 나란히 보여 준다
-  const sheet4 = survey4SheetId();
-  const four = sheet4 ? await surveyRows(sheet4, "") : { rows: [], error: "" };
+  // 4차 폼 응답 (12/30): 같은 시트의 '4차 응답' 탭을 읽어 2차와 나란히 보여 준다
+  const four = sheetId && !error ? await surveyRows(sheetId, SURVEY4_TAB) : { rows: [], error: "" };
   const v = SURVEY_VIEWS.some(([k]) => k === view) ? String(view) : "improve";
   return (
     <Survey
@@ -180,7 +179,6 @@ async function SurveyTab({ view, href }: { view?: string; href: (p: SP) => strin
       check={check}
       rows4={survey4Rows(four.rows)}
       error4={four.error}
-      linked4={!!sheet4}
       error={error}
       view={v}
       viewHref={(k) => href({ sv: k === "improve" ? undefined : k })}
