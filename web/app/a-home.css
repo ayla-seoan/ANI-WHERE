@@ -1922,3 +1922,12 @@
     margin-top: -16px;
   }
 }
+
+/* 사전예약 타임라인: 확인된 예약 오픈 일시 (업데이트 6, 12/30) */
+.ah-pre-book {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  font-weight: 800;
+  color: #6c5ce7;
+}

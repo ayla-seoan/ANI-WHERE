@@ -267,7 +267,34 @@ export async function inbox(key: string, rules: RuleSet, todayYmd: string): Prom
   return out;
 }
 
-export type BellItem = { id: string; label: string; name: string; why: string; cafeId: string; kind: "open" | "end" };
+export type BellItem = { id: string; label: string; name: string; why: string; cafeId: string; kind: "open" | "end" | "book" };
+
+/** 회원이 끈 알림을 규칙에 겹친다 (업데이트 6: 마이페이지 알림 설정). 관리자가 끈 규칙은 회원이 켜도 꺼진 채 */
+export function withPrefs(rules: RuleSet, p: { open: boolean; end: boolean }): RuleSet {
+  return { ...rules, open: { ...rules.open, enabled: rules.open.enabled && p.open }, end: { ...rules.end, enabled: rules.end.enabled && p.end } };
+}
+
+export const BOOK_WHY = "북마크한 팝업의 예약이 곧 열려요 (예약 오픈 3일 전부터 알려 드려요)";
+
+/** 북마크한 팝업의 예약 오픈 알림 (업데이트 6): 확인된 예약 오픈 일시가 오늘 ~ 3일 뒤인 것 */
+export function bookingMarks(
+  pops: { id: string; work: string; name: string }[],
+  favs: Set<string>,
+  booking: Map<string, string>,
+  today: string,
+): BellItem[] {
+  const out: BellItem[] = [];
+  for (const p of pops) {
+    const at = booking.get(p.id);
+    if (!at || !favs.has(p.id)) continue;
+    const n = Math.round((Date.parse(at.slice(0, 10)) - Date.parse(today)) / 86400000);
+    if (n < 0 || n > 3) continue;
+    const label = n === 0 ? `오늘 ${at.slice(11)} 예약 오픈` : `예약 오픈 D-${n}`;
+    const name = ntfName(p.work, p.name);
+    out.push({ id: markId(today, p.id, label, name, BOOK_WHY), label, name, why: BOOK_WHY, cafeId: p.id, kind: "book" });
+  }
+  return out.sort((a, b) => a.label.localeCompare(b.label)).slice(0, 8);
+}
 
 /** 북마크한 팝업 알림 (앱 _notices 1번 묶음): 오픈 D-n ~ 당일, 진행 중이면 종료 D-n ~ 당일 */
 export function bookmarkMarks(

@@ -3,14 +3,15 @@ import { daysBetween, periodDot, weekday, type Item } from "@/lib/popup";
 import { posterBg } from "../cards";
 import { ReserveLine } from "./Icons2";
 import ReserveAlert from "./ReserveAlert";
+import { openAtBadge, openAtText } from "@/lib/booking";
 
 const SHOW_MAX = 8; // 타임라인에는 빨리 여는 8곳까지, 나머지는 '사전예약 팝업만 보기'
 const two = (n: number) => String(n).padStart(2, "0");
 
 // 사전예약 팝업 (A-Home, 보라 #6c5ce7): 왼쪽 요약 카드 + 오른쪽 타임라인 (모바일은 세로 타임라인, A-Mobile).
-// 데이터에 '예약이 열리는 시각' · '예약하는 곳' 칸이 없어서 (lib/popup.ts Popup) 타임라인 날짜는 팝업 오픈일(start)이고,
-// 시안의 '예약 · 어디서' 줄은 뺐다. items = 아직 열기 전인 사전예약 팝업, 빨리 여는 순.
-export default function ReserveSection({ items, today }: { items: Item[]; today: string }) {
+// 타임라인 날짜는 팝업 오픈일(start). 운영자가 확인한 예약 오픈 일시(016 booking_open)가 있으면 그 아래에 같이 보인다 (업데이트 6, 12/30).
+// 시안의 '어디서' 줄은 뺐다. items = 아직 열기 전인 사전예약 팝업, 빨리 여는 순.
+export default function ReserveSection({ items, today, booking = {} }: { items: Item[]; today: string; booking?: Record<string, string> }) {
   const shown = items.slice(0, SHOW_MAX);
   return (
     <section className="ah-pre" aria-labelledby="ah-pre-h">
@@ -39,6 +40,7 @@ export default function ReserveSection({ items, today }: { items: Item[]; today:
               <li key={p.id} className={`ah-pre-i${i === 0 ? " first" : ""}`}>
                 <span className="ah-pre-date">
                   {two(m)}.{two(d)} ({weekday(p.start)}) 팝업 오픈
+                  {booking[p.id] && <b className="ah-pre-book">{openAtBadge(booking[p.id], today)} · {openAtText(booking[p.id])}</b>}
                 </span>
                 <span className="ah-pre-dot" aria-hidden />
                 <div className="ah-pre-body">

@@ -1,3 +1,4 @@
+import { prefsOf, pushKey, pushReady } from "@/lib/server/push";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -26,7 +27,7 @@ export default async function MyPage() {
   if (!me) redirect("/login?next=/mypage");
   const today = todayKST();
   const myName = displayName(me.row);
-  const [{ popups }, favIds, stamps, rules] = await Promise.all([getPopupData(), getMyFavs(), myStamps(myName), ruleSettings()]);
+  const [{ popups }, favIds, stamps, rules, prefs] = await Promise.all([getPopupData(), getMyFavs(), myStamps(myName), ruleSettings(), prefsOf(me.key)]);
   let suggest = "졸린 고양이";
   try {
     suggest = await suggestNick();
@@ -154,7 +155,7 @@ export default async function MyPage() {
           <MyReviews items={reviews} lv={cur?.lv ?? 0} />
         </section>
 
-        <Settings a={{ nick, hasPhoto: !!avatar && avatar !== "none", provider, providerLabel: label }} suggest={suggest} notice={notice} />
+        <Settings a={{ nick, hasPhoto: !!avatar && avatar !== "none", provider, providerLabel: label }} suggest={suggest} notice={notice} prefs={prefs} pushKey={pushReady() ? pushKey() : ""} />
       </div>
     </div>
   );

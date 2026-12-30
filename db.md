@@ -250,3 +250,18 @@ append-only 의 두 번째 예외 (첫 번째는 009 탈퇴 회원 파기). 사�
 - 칸: `cafe_id` · `kind`(특전/굿즈) · `reporter`(회원 번호) · `reporter_nick` · `decision` · `decided_at`.
 - 삭제 요청(`del_requests`)과 표를 나눈 까닭: 앱 관리자 화면이 del_requests 승인을 '게시글 삭제' 로 처리해서, 섞이면 팝업이 지워질 수 있다.
 - 쓰는 곳: 웹 `lib/server/soldout.ts` · `app/soldout-actions.ts` (서버, anon 키). append-only (anon 은 SELECT·INSERT 만).
+
+## 19. 예약 오픈 일시 · 푸시 주소 · 알림 설정 (016, 12/30)
+
+최종 프로젝트 업데이트 6. 표 3개 모두 append-only (anon 은 SELECT·INSERT 만), 웹 서버에서만 쓴다.
+
+- `booking_open` — 팝업의 '예약이 열리는 일시'. entry_id = `<팝업 번호>:booking`. 회원이 상세에서 알려 주면 `pending`, 관리자(`/data?tab=booking`)가 확인하면 `approved`. 관리자가 상세에서 직접 넣으면 바로 `approved`. 거부(`rejected`) · 지우기(`cleared`) 도 새 행.
+  - 칸: `cafe_id` · `open_at`(`YYYY-MM-DDTHH:MM`, 한국 시간) · `reporter`(회원 번호) · `reporter_nick` · `decision` · `decided_at`.
+  - 쓰이는 곳: 상세 일정 칸 · 홈 '사전예약 팝업' · 종 알림(북마크한 팝업, 3일 전 ~ 당일) · 아침 푸시(전날 · 당일).
+- `push_subs` — 회원이 '이 기기에서 푸시 받기' 를 켠 브라우저의 푸시 주소. entry_id = sha1(주소) 앞 24자. 끄거나 주소가 죽으면(404 · 410) `status = deleted` 새 행(주소 칸은 빈 값).
+  - 칸: `member`(회원 번호) · `endpoint` · `p256dh` · `auth`.
+- `alert_prefs` — 회원 알림 설정. entry_id = 회원 번호. 행이 없으면 모두 켜짐.
+  - 칸: `on_booking` · `on_open` · `on_end` (`'1'`/`'0'`). 관리자 알림 규칙(`alert_rules`)이 꺼져 있으면 회원이 켜도 꺼진 채.
+- 탈퇴: `purge_withdrawn` 을 같은 이름으로 바꿔 끼워 `push_subs` · `alert_prefs` 를 지우고 `booking_open.reporter_nick` 을 비운다.
+- 푸시 열쇠는 서버 환경변수에만: `VAPID_PUBLIC_KEY` · `VAPID_PRIVATE_KEY` (없으면 푸시만 꺼지고 나머지는 그대로). 아침 발송은 Vercel Cron(`web/vercel.json`, UTC 0시 = 한국 9시쯤) → `/api/cron/push` (`CRON_SECRET`).
+- 쓰는 곳: 웹 `lib/server/booking.ts` · `lib/server/push.ts` · `app/alert-actions.ts` · `app/api/cron/push/route.ts`.

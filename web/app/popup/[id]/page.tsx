@@ -33,6 +33,9 @@ import ShareButtons from "@/components/detail/ShareButtons";
 import BookmarkButton from "@/components/member/BookmarkButton";
 import SoldoutReport from "@/components/detail/SoldoutReport";
 import { soldoutOf } from "@/lib/server/soldout";
+import BookingOpen from "@/components/detail/BookingOpen";
+import { bookingOf } from "@/lib/server/booking";
+import { openAtBadge, openAtText } from "@/lib/booking";
 import RememberRecent from "@/components/member/RememberRecent";
 import { displayName } from "@/lib/server/auth";
 import { threadsFor } from "@/lib/server/member";
@@ -150,7 +153,9 @@ export default async function PopupPage({ params }: Props) {
   const { id } = await params;
   if (!validId(id)) notFound();
   // 속도 (11/19): 팝업 목록 · 로그인 회원을 함께 읽는다 (예전엔 차례로)
-  const [{ popups }, me, sold] = await Promise.all([getPopupData(), getMe(), soldoutOf(id)]);
+  const [{ popups }, me, sold, book] = await Promise.all([getPopupData(), getMe(), soldoutOf(id), bookingOf(id)]);
+  // 업데이트 6 (12/30): 운영자가 확인한 예약 오픈 일시 (없으면 빈 글자)
+  const openAt = book?.decision === "approved" ? book.openAt : "";
   const p = popups.find((x) => x.id === id);
   if (!p) notFound();
 
@@ -299,6 +304,15 @@ export default async function PopupPage({ params }: Props) {
                 {left}
                 {isReserve(p) ? " · 사전 예약" : ""}
               </span>
+              {openAt && (
+                <span className="ad-book">
+                  <b>{openAtBadge(openAt, today)}</b>
+                  예약 오픈 {openAtText(openAt)}
+                </span>
+              )}
+              {(isReserve(p) || openAt || groupLinks(p.links).some((l) => l.kind === "예약")) && (!p.end || p.end >= today) && (
+                <BookingOpen cafeId={p.id} known={openAt} waiting={book?.decision === "pending"} />
+              )}
             </div>
           </div>
           {p.links.length > 0 && (

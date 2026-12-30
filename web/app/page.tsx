@@ -21,6 +21,7 @@ import SecHead from "@/components/home/SecHead";
 import { ClockLine } from "@/components/home/Icons2";
 import EmptyState from "@/components/EmptyState";
 import { getMe, getMyFavs } from "@/lib/server/session";
+import { bookingMap } from "@/lib/server/booking";
 import { rankScores } from "@/lib/server/rank";
 import { homeReviews, KINDS } from "@/lib/server/member";
 import { rankOrder, TOP_N } from "@/lib/rank";
@@ -176,7 +177,7 @@ export default async function Home() {
         <WeekCalendar items={weekItems} first={first} today={today} />
       </section>
 
-      <ReserveSection items={reserve} today={today} />
+      <ReserveSection items={reserve} today={today} booking={Object.fromEntries(await bookingMap())} />
 
       {/* 꿀팁 가득! 실시간 후기 모음 (앱 _home_reviews, 11/20 웹에 추가) */}
       <ReviewSection reviews={reviews} popups={new Map(popups.map((p) => [p.id, toItem(p)]))} kinds={KINDS} today={today} member={!!me} />
