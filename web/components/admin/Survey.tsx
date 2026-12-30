@@ -3,6 +3,9 @@ import {
   avg,
   SURVEY_TARGET,
   SURVEY_TASKS,
+  SURVEY4_TASKS,
+  SURVEY4_TO_OLD,
+  survey4Summary,
   surveyCompare,
   surveySummary,
   surveyVersion,
@@ -34,7 +37,9 @@ export const SURVEY_VIEWS: [string, string][] = [
   ["improve", "1차 → 2차 개선"],
   ["2", "2차 자세히"],
   ["1", "1차 자세히"],
+  ["4", "2차 → 4차 (새 설문)"],
 ];
+const SURVEY4_FORM = "https://docs.google.com/forms/d/e/1FAIpQLScWtmkg9hSHR5dHz5qY5ocH_HWxK77_ZUOnl4mA1b-dzrRvGw/viewform";
 
 const fmt = (v: number | null, unit = "") => (v === null ? "-" : `${Math.round(v * 1000) / 1000}${unit}`);
 const signed = (x: number, unit: string) => {
@@ -277,6 +282,106 @@ function Improve({ rows }: { rows: SurveyRow[] }) {
   );
 }
 
+/** 4차 (12/30 새 폼): 예전 설문과 같은 과업 4개는 1차 · 2차 옆에, 새로 넣은 할 일은 따로 */
+function Fourth({ rows, rows4, error4, linked }: { rows: SurveyRow[]; rows4: SurveyRow[]; error4: string; linked: boolean }) {
+  if (!linked)
+    return (
+      <Note icon={<IcLinkOff />}>
+        4차 응답 시트가 아직 연결되지 않았어요. Vercel 환경변수에 <code>SURVEY4_SHEET_ID</code> 를 넣어 주세요 (4차 폼 응답 시트
+        주소의 /d/ 와 /edit 사이 글자). 시트는 &apos;링크가 있는 모든 사용자 · 보기&apos; 로 공유해야 읽을 수 있어요.
+      </Note>
+    );
+  if (error4) return <Note kind="warn">{error4}</Note>;
+  if (!rows4.length)
+    return (
+      <Note icon={<IcHourglass />}>
+        4차 폼 응답이 아직 없어요. 참여자가{" "}
+        <a href={SURVEY4_FORM} target="_blank" rel="noopener noreferrer">
+          4차 폼
+        </a>
+        을 내면 1분 안에 여기에 보여요.
+      </Note>
+    );
+  const c = surveyCompare(rows);
+  const [a, b] = [c["1차"], c["2차"]];
+  const d = survey4Summary(rows4);
+  const f = d.같은과업;
+  const T = Object.entries(SURVEY_TASKS);
+  const lines: [string, number | null, number | null, number | null, string, boolean][] = [
+    ["과제 성공률 (같은 과업 4개)", a.성공률, b.성공률, f.성공률, "%", true],
+    ["질문 1 평균 시간 (이번 주말 서울 팝업 찾기)", a.질문1초, b.질문1초, f.질문1초, "초", false],
+    ...T.map(
+      ([t, n]): (typeof lines)[number] => [`${t} 성공률 (${n})`, a.과제별[t].성공률, b.과제별[t].성공률, f.과제별[t].성공률, "%", true],
+    ),
+    ...T.filter(([t]) => t !== "질문 1").map(
+      ([t, n]): (typeof lines)[number] => [`${t} 평균 시간 (${n})`, a.과제별[t].평균초, b.과제별[t].평균초, f.과제별[t].평균초, "초", false],
+    ),
+    ["만족도 (5점)", a.만족도, b.만족도, f.만족도, "점", true],
+    ["다시 쓸 의향", a.다시쓸의향, b.다시쓸의향, f.다시쓸의향, "%", true],
+  ];
+  return (
+    <>
+      <section className="ax-card">
+        <div className="ax-card-h">
+          <h2>예전 설문과 같은 과업 (1차 {a.응답자}명 · 2차 {b.응답자}명 · 4차 {d.응답자}명)</h2>
+        </div>
+        <Table
+          columns={["지표", "1차", "2차", "4차", "2차 → 4차", "판정"]}
+          rows={lines.map(([name, x, y, z, unit, up]) => ({
+            지표: name,
+            "1차": fmt(x, unit),
+            "2차": fmt(y, unit),
+            "4차": fmt(z, unit),
+            "2차 → 4차": y === null || z === null ? "-" : signed(z - y, unit === "%" ? "%p" : unit),
+            판정: y === null || z === null ? "-" : Math.abs(z - y) < 1e-9 ? "그대로" : z > y === up ? "나아짐" : "나빠짐",
+          }))}
+        />
+        <p className="ax-cap">
+          측정 한계 · 4차는 다른 사람들이 답했고 문항 말이 조금 달라요 (해냈나요 → 찾았나요). 시간은 고른 구간의 가운데 값(대략값)이에요.
+          {d.응답자 < 10 ? " 4차 응답자가 10명보다 적어 참고용이에요." : ""}
+        </p>
+      </section>
+      <section className="ax-card">
+        <div className="ax-card-h">
+          <h2>4차 할 일 7개</h2>
+        </div>
+        <Table
+          columns={["할 일", "예전 설문", "답한 사람", "성공률", "평균 시간", "바로 찾음", "헤맸지만 찾음", "못 찾음"]}
+          rows={Object.entries(SURVEY4_TASKS).map(([t, n]) => {
+            const x = d.할일[t];
+            return {
+              "할 일": `${t}. ${n}`,
+              "예전 설문": SURVEY4_TO_OLD[t] ?? "새로 넣음",
+              "답한 사람": x.명,
+              성공률: fmt(x.성공률, "%"),
+              "평균 시간": fmt(x.평균초, "초"),
+              "바로 찾음": x.결과["해냈어요"] ?? 0,
+              "헤맸지만 찾음": x.결과["어렵게 해냈어요"] ?? 0,
+              "못 찾음": x.결과["못 했어요"] ?? 0,
+            };
+          })}
+        />
+      </section>
+      {d.막힌곳.length > 0 && (
+        <section className="ax-card">
+          <div className="ax-card-h">
+            <h2>어디서 헷갈렸나 (적힌 그대로 · {d.막힌곳.length}건)</h2>
+          </div>
+          <Table columns={["할 일", "적은 글"]} rows={d.막힌곳.map((x) => ({ "할 일": x.할일, "적은 글": x.글 }))} />
+        </section>
+      )}
+      {f.바라는점.length > 0 && (
+        <section className="ax-card">
+          <div className="ax-card-h">
+            <h2>바라는 점 · 불편했던 점 ({f.바라는점.length}건)</h2>
+          </div>
+          <Table columns={["적은 글"]} rows={f.바라는점.map((x) => ({ "적은 글": x }))} />
+        </section>
+      )}
+    </>
+  );
+}
+
 function Detail({ rows }: { rows: SurveyRow[] }) {
   const s = surveySummary(rows);
   const tgt = SURVEY_TARGET;
@@ -416,10 +521,16 @@ export default function Survey({
   sheetId,
   rows,
   check,
+  rows4 = [],
+  error4 = "",
+  linked4 = false,
   error,
   view,
   viewHref,
 }: {
+  rows4?: SurveyRow[];
+  error4?: string;
+  linked4?: boolean;
   sheetId: string;
   rows: SurveyRow[];
   check?: SurveyCheck;
@@ -484,6 +595,8 @@ export default function Survey({
               </div>
               {view === "improve" ? (
                 <Improve rows={rows} />
+              ) : view === "4" ? (
+                <Fourth rows={rows} rows4={rows4} error4={error4} linked={linked4} />
               ) : (
                 (() => {
                   const ver = view === "1" ? "1차" : "2차";

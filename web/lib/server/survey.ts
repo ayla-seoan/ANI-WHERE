@@ -8,6 +8,9 @@ import type { SurveyRow } from "./stats";
 /** 시험용 (WEB_STORAGE=local 일 때만): 구글 시트 대신 읽을 CSV 파일 (e2e 화면 점검용, 배포에는 넣지 않는다) */
 const testCsv = () => ((process.env.WEB_STORAGE || "").toLowerCase() === "local" ? process.env.SURVEY_CSV_FILE || "" : "");
 
+/** 4차 폼 'ANI:WHERE 써 보기 (B)' 응답 시트 번호 (SURVEY4_SHEET_ID). 없으면 화면이 연결 안내만 보여 준다 */
+export const survey4SheetId = () => (testCsv() ? "" : (process.env.SURVEY4_SHEET_ID || "").trim());
+
 export const surveySheetId = () => (process.env.SURVEY_SHEET_ID || "").trim() || (testCsv() ? "local-test-sheet" : "");
 
 /** RFC 4180 CSV (따옴표 · 따옴표 안 쉼표/줄바꿈 · "" 이스케이프) */
@@ -72,7 +75,8 @@ export async function surveyRows(sheetId: string, tab = "정리"): Promise<{ row
     }
   }
   if (!/^[\w-]{10,200}$/.test(sheetId)) return { rows: [], error: "시트를 읽지 못했어요 (SURVEY_SHEET_ID 를 확인해 주세요)." };
-  const qs = new URLSearchParams({ tqx: "out:csv", sheet: tab });
+  // 탭 이름이 빈 글자면 첫 탭 (폼이 만든 응답 시트). 그때는 첫 줄을 머리줄로 못박는다 (글자 칸뿐이면 gviz 가 머리줄을 못 알아봄)
+  const qs = new URLSearchParams(tab ? { tqx: "out:csv", sheet: tab } : { tqx: "out:csv", headers: "1" });
   try {
     const res = await fetch(`https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?${qs}`, {
       next: { revalidate: 60, tags: ["survey"] },

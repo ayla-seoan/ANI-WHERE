@@ -450,3 +450,104 @@ export function surveyCompare(rows: SurveyRow[]): SurveyCompare {
     짝: pairs,
   };
 }
+
+// ---- 4차 설문 (12/30) ------------------------------------------------------------------------------------------
+// 새 구글 폼 'ANI:WHERE 써 보기 (B)' 의 응답 시트(가로로 긴 표)를 '정리' 탭과 같은 세로 줄로 바꾼다.
+// 예전 설문과 같은 과업 4개는 예전 과제 이름(질문 1~4)으로 옮겨 surveySummary 로 그대로 센다. 나머지 3개는 따로 센다.
+// 이름을 받지 않는 폼이라 닉네임 칸에는 '응답 1' 같은 순번을 넣는다.
+export const SURVEY4_TASKS: Record<string, string> = {
+  "할 일 1": "이번 주말 서울 팝업 고르기",
+  "할 일 2": "공식 공지 열기",
+  "할 일 3": "'주술회전' 팝업 수 찾기",
+  "할 일 4": "간편 로그인으로 가입",
+  "할 일 5": "팝업 저장(북마크)",
+  "할 일 6": "내 캘린더에서 찾기",
+  "할 일 7": "마이페이지 닉네임 바꾸는 곳",
+};
+/** 새 폼 할 일 → 예전 설문 과제 (같은 과업끼리만 비교) */
+export const SURVEY4_TO_OLD: Record<string, string> = {
+  "할 일 1": "질문 1",
+  "할 일 2": "질문 4",
+  "할 일 5": "질문 2",
+  "할 일 6": "질문 3",
+};
+/** 응답 시트의 '찾았나요?' 칸 묶음이 왼쪽부터 어느 할 일인지 (첫 시험 응답으로 확인하고 맞춘다) */
+export const SURVEY4_COLUMN_ORDER = ["할 일 1", "할 일 2", "할 일 3", "할 일 4", "할 일 5", "할 일 6", "할 일 7"];
+const S4_RESULT: Record<string, string> = {
+  "바로 찾았어요": "해냈어요",
+  "좀 헤맸지만 찾았어요": "어렵게 해냈어요",
+  "못 찾았어요": "못 했어요",
+};
+// 예전 설문(automation/n8n/survey-form.md)과 같은 구간 가운데 값
+const S4_SEC: Record<string, string> = { "30초 안에": "20", "30초~1분": "45", "1~2분": "90", "2~3분": "150", "3분 넘게": "200" };
+
+const startsWith = (r: SurveyRow, head: string) => {
+  const k = Object.keys(r).find((x) => x.startsWith(head));
+  return k ? s(r, k).trim() : "";
+};
+
+/** 4차 폼 응답 시트 줄들 → '정리' 탭 모양의 줄들 (버전 '4차'). 할 일에 하나도 답하지 않은 줄은 뺀다 */
+export function survey4Rows(wide: SurveyRow[]): SurveyRow[] {
+  const out: SurveyRow[] = [];
+  let n = 0;
+  for (const w of wide) {
+    const col = (name: string, i: number) => s(w, i ? `${name}.${i}` : name).trim();
+    if (!SURVEY4_COLUMN_ORDER.some((_, i) => col("찾았나요?", i))) continue;
+    n += 1;
+    const sat = /^\s*([1-5])/.exec(startsWith(w, "마지막으로, ANI:WHERE에 얼마나 만족했나요"))?.[1] ?? "";
+    const base = {
+      닉네임: `응답 ${n}`,
+      버전: "4차",
+      만족도: sat,
+      다시쓸의향: startsWith(w, "다음에도 ANI:WHERE를 쓸 것 같나요"),
+      바라는점: startsWith(w, "더 있으면 좋겠는 점이나 불편했던 점"),
+      받은시각: s(w, "타임스탬프"),
+    };
+    SURVEY4_COLUMN_ORDER.forEach((task, i) => {
+      const result = col("찾았나요?", i);
+      if (!result) return;
+      out.push({
+        ...base,
+        과제: SURVEY4_TO_OLD[task] ?? task,
+        "할 일": task,
+        결과: S4_RESULT[result] ?? result,
+        걸린시간초: S4_SEC[col("얼마나 걸렸나요?", i)] ?? "",
+        "막힌 지점": col("어디서 헷갈렸나요? (안 써도 돼요)", i),
+      });
+    });
+  }
+  return out;
+}
+
+export type Survey4 = {
+  응답자: number;
+  /** 예전 설문과 같은 과업 4개만 센 요약 */
+  같은과업: SurveySummary;
+  /** 할 일 7개 각각 */
+  할일: Record<string, TaskStat>;
+  막힌곳: { 할일: string; 글: string }[];
+};
+
+export function survey4Summary(rows: SurveyRow[]): Survey4 {
+  const ok = (r: SurveyRow) => SURVEY_OK.includes(s(r, "결과"));
+  const tasks: Record<string, TaskStat> = {};
+  for (const t of Object.keys(SURVEY4_TASKS)) {
+    const ts = rows.filter((r) => r["할 일"] === t);
+    const res: Record<string, number> = {};
+    for (const r of ts) res[s(r, "결과")] = (res[s(r, "결과")] ?? 0) + 1;
+    tasks[t] = {
+      명: ts.length,
+      성공률: ts.length ? r1((ts.filter(ok).length / ts.length) * 100) : null,
+      평균초: avg(ts.filter(ok).map((r) => r["걸린시간초"])),
+      결과: res,
+    };
+  }
+  return {
+    응답자: new Set(rows.map((r) => s(r, "닉네임"))).size,
+    같은과업: surveySummary(rows.filter((r) => s(r, "과제") in SURVEY_TASKS)),
+    할일: tasks,
+    막힌곳: rows
+      .filter((r) => s(r, "막힌 지점").trim())
+      .map((r) => ({ 할일: s(r, "할 일"), 글: s(r, "막힌 지점").trim() })),
+  };
+}
