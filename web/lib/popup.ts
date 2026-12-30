@@ -550,6 +550,10 @@ export type Item = {
   extra: string;
   /** 특전 칸만 (물어보기 '특전 있는 · 엽서 주는 팝업', 11/24) */
   perks: string;
+  /** 리스트 카드에 커서를 올리면 펼쳐지는 칸 (1차 프로젝트 모양, 12/30): 특전 줄 · 이벤트 태그 · 굿즈 */
+  perkList: string[];
+  tagList: string[];
+  goodsList: string[];
   rating: { avg: number; n: number } | null;
 };
 
@@ -587,6 +591,9 @@ export function toItem(p: Popup): Item {
     characters: p.characters,
     extra: [...p.perks, ...p.goods, ...p.tags].join(" "),
     perks: p.perks.join(" "),
+    perkList: p.perks,
+    tagList: tags,
+    goodsList: p.goods,
     rating: p.rating,
   };
 }

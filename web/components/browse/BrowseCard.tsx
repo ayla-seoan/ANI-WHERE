@@ -1,11 +1,13 @@
 import Link from "next/link";
 import { periodDot, regionColor, stateOf, type Item } from "@/lib/popup";
 import { posterBg } from "../cards";
+import { BagIcon, GiftIcon, PinIcon, SparkleIcon, StoreIcon } from "../Icons";
 import BookmarkButton from "../member/BookmarkButton";
 
 // 리스트로 보기 · 이번 주 팝업의 포스터 카드 (A-List / A-MList 시안).
 // 포스터(3:4, 민트 테두리 2.5px · 모서리 12px) 위에 상태 · 지역 · 칩 · 북마크, 아래에 작품(Jua) · 매장 · 기간.
-// PC 에서 마우스를 올리면 캐릭터 · 주소 · 특전이 포스터 아래쪽에 겹쳐 보인다 (터치 기기에는 hover 가 없어 겹침 판을 띄우지 않는다).
+// PC 에서 마우스를 올리면 1차 프로젝트 카드처럼 어두운 초록 → 민트 막이 포스터 전체로 펼쳐지며 작품 · 매장 · 기간 ·
+// 캐릭터 · 주소 · 특전 전부 · 이벤트/굿즈 칩을 보여 준다 (12/30 사용자 요청. 터치 기기에는 hover 가 없어 막을 띄우지 않는다).
 // 예전 카드(cards.tsx PosterCard)와 같은 바깥 클래스(pcard-wrap · t · bm)를 남겨 시험 스크립트가 그대로 돈다.
 
 /** '~ 12.15' (열린 뒤) · '11.28 ~' (열리기 전) — 모바일 카드의 짧은 기간 */
@@ -20,11 +22,6 @@ const one = (s: string) => s.replace(/\s+/g, " ").trim();
 
 export default function BrowseCard({ p, today }: { p: Item; today: string }) {
   const s = stateOf(p, today);
-  const over = [
-    ["캐릭터", one(p.characters)],
-    ["주소", one(p.address)],
-    ["특전", one(p.perks)],
-  ].filter(([, v]) => v);
   return (
     <div className="pcard-wrap bc" data-card={p.id}>
       <div className="bc-pwrap">
@@ -35,15 +32,59 @@ export default function BrowseCard({ p, today }: { p: Item; today: string }) {
               {p.area}
             </span>
           )}
-          {over.length > 0 && (
-            <span className="bc-over" aria-hidden>
-              {over.map(([k, v]) => (
-                <span key={k}>
-                  {k} · {v}
-                </span>
-              ))}
+          <span className="bc-over" aria-hidden>
+            <b className="bo-t">{p.work}</b>
+            <span className="bo-s">
+              <StoreIcon />
+              {p.name}
             </span>
-          )}
+            <span className="bo-d">{periodDot(p)}</span>
+            {one(p.characters) && (
+              <span className="bo-m">
+                <em>
+                  <SparkleIcon /> 캐릭터
+                </em>
+                {one(p.characters)}
+              </span>
+            )}
+            {one(p.address) && (
+              <span className="bo-m">
+                <em>
+                  <PinIcon /> 주소
+                </em>
+                {one(p.address)}
+              </span>
+            )}
+            {p.perkList.length > 0 && (
+              <span className="bo-m">
+                <em>
+                  <GiftIcon /> 특전
+                </em>
+                <span className="bo-ul">
+                  {p.perkList.map((x, i) => (
+                    <span key={i}>{x}</span>
+                  ))}
+                </span>
+              </span>
+            )}
+            {p.tagList.length + p.goodsList.length > 0 && (
+              <span className="bo-m">
+                <em>
+                  <BagIcon /> 이벤트 · 굿즈
+                </em>
+                <span className="bo-chips">
+                  {p.tagList.map((x, i) => (
+                    <span key={`t${i}`} className="tag">
+                      {x}
+                    </span>
+                  ))}
+                  {p.goodsList.map((x, i) => (
+                    <span key={`g${i}`}>{x}</span>
+                  ))}
+                </span>
+              </span>
+            )}
+          </span>
           {p.chip && <span className={`bc-chip${p.chipTag ? " tag" : ""}`}>{p.chip}</span>}
         </Link>
         <BookmarkButton cafeId={p.id} />
