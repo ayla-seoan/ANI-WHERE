@@ -3673,5 +3673,30 @@
     "editor": "자동",
     "intro": "브레드이발소 IP와 크리스마스 테마를 합친 XR 인터랙티브 팝업이다\nAI·XR 공간 콘텐츠 기업 쉐어박스와 브레드이발소가 함께 기획했다\n\n[체험]\nXR 체험존은 3면 LED로 브레드이발소의 세계관을 구현한 실감형 체험 공간이다\n포토이즘 사진 촬영 부스에는 크리스마스 특별 포토프레임이 있다\n\n[굿즈]\n굿즈존은 캐릭터 인기 굿즈로 꾸며졌다\n\n[식음]\n베이커리존에서 국내 유명 베이커리의 특별 디저트를 판매한다\n참여 베이커리·푸드 업체는 몰리하우스, 바이웨이 베이커스, 몽슈와 파티세리, 그레인제빵소, 모모치, 몰랑이수다\n메뉴는 크리스마스 특별 메뉴, 슈톨렌, 생과일요거트 모찌, 구황작물 쫀득빵, 앙몰랑, 휘낭시에, 쿠키 등이다\n\n[운영 안내]\n장소는 롯데프리미엄아울렛 의왕점 GF다\n운영 시간은 평일과 주말 모두 오전 10시 30분부터 저녁 9시까지다\n사전 예약 없이 현장 신청으로 운영한다\nXR 체험부스는 현장에서 예매한 뒤 입장한다\n\n※ 입장료와 체험료, 메뉴 가격은 기사에 없다\n※ 특전과 공연 프로그램도 기사에 없다\n\n(출처: 데일리경제)",
     "intro_src": "https://www.kdpress.co.kr/news/articleView.html?idxno=210296"
+  },
+  {
+    "row_id": "5c17426a56",
+    "entry_id": "6b533b71e0",
+    "revision": 2,
+    "status": "active",
+    "updated_at": "2026-12-30T06:03:52+00:00",
+    "cafe_name": "애니메이트 카페 수원점",
+    "work": "명조",
+    "characters": "",
+    "address": "서울 마포구 양화로 188",
+    "lat": 37.5663,
+    "lng": 126.9019,
+    "start_date": "2027-01-30",
+    "end_date": "2027-02-21",
+    "perks": "",
+    "goods": "",
+    "source": "직접 수정",
+    "note": "대략 위치 | notion:43fb77b7c99a817c9154f77e83186636",
+    "images": "https://yusliwxhuvjsfvfgiynk.supabase.co/storage/v1/object/public/uploads/841adfe009af.webp",
+    "tags": "",
+    "links": "https://x.com/animate_lotte/status/2135586199091740757 https://x.com/animate_hongdae/status/2135586200513876188 http://animate-onlineshop.co.kr https://recal.kr/ko/e/offline/animate-wuwa-after-rain",
+    "editor": "뗘아니#mf371",
+    "intro": "",
+    "intro_src": ""
   }
 ]
