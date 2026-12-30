@@ -491,36 +491,110 @@
   display: none;
 }
 @media (hover: hover) and (pointer: fine) {
+  /* 1차 프로젝트 카드 커서 올림 (12/30 되살림): 위는 검정에 가까운 어두운 초록, 아래로 갈수록 밝은 민트.
+     색 90% 로 덮어 흰 글자가 읽히게 하고, 길면 막 안에서 스크롤 */
   .bc-over {
     position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
+    inset: 0;
     z-index: 1;
     display: flex;
     flex-direction: column;
-    gap: 1px;
-    padding: 40px 12px 54px;
-    background: linear-gradient(transparent, rgba(31, 42, 39, 0.86) 45%);
+    gap: 2px;
+    padding: 44px 14px 56px;
+    overflow-y: auto;
+    background: linear-gradient(
+      180deg,
+      rgba(4, 28, 22, 0.9) 0%,
+      rgba(12, 62, 50, 0.9) 40%,
+      rgba(30, 120, 98, 0.9) 75%,
+      rgba(60, 170, 142, 0.9) 100%
+    );
     color: #fff;
-    font-size: 12px;
-    line-height: 1.6;
     opacity: 0;
     visibility: hidden;
     transition:
-      opacity 0.15s ease,
-      visibility 0.15s;
+      opacity 0.25s ease,
+      visibility 0.25s;
+    scrollbar-width: thin;
   }
-  .bc-over span {
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-    overflow: hidden;
+  .bc-over .bo-t {
+    font-family: "Jua", sans-serif;
+    font-weight: 400;
+    font-size: 17px;
+    line-height: 1.25;
+  }
+  .bc-over .bo-s,
+  .bc-over .bo-d {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 12.5px;
+    font-weight: 600;
+    opacity: 0.92;
+  }
+  .bc-over .bo-d {
+    font-size: 13.5px;
+    font-weight: 700;
+    opacity: 1;
+    margin-bottom: 8px;
+  }
+  .bc-over svg {
+    width: 14px;
+    height: 14px;
+    flex: none;
+  }
+  .bc-over .bo-m {
+    display: flex;
+    flex-direction: column;
+    font-size: 13.5px;
+    line-height: 1.5;
+    margin: 0 0 8px;
+  }
+  .bc-over .bo-m em {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-style: normal;
+    color: #b8ebdd;
+    font-size: 12.5px;
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+  .bc-over .bo-ul {
+    display: flex;
+    flex-direction: column;
+  }
+  .bc-over .bo-ul > span::before {
+    content: "• ";
+  }
+  .bc-over .bo-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .bc-over .bo-chips > span {
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: #fff;
+    color: var(--mint-deep, #2f9c83);
+    border: 1px solid var(--mint, #56c2a7);
+    line-height: 1.4;
+  }
+  .bc-over .bo-chips > span.tag {
+    background: var(--mint, #56c2a7);
+    border-color: var(--mint, #56c2a7);
+    color: #fff;
   }
   .bc:hover .bc-over,
   .bc:focus-within .bc-over {
     opacity: 1;
     visibility: visible;
+  }
+  .bc:hover .bc-chip,
+  .bc:focus-within .bc-chip {
+    display: none;
   }
   .bc:hover .bc-poster,
   .bc:focus-within .bc-poster {
