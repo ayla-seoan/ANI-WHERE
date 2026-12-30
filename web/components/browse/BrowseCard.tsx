@@ -7,7 +7,7 @@ import BookmarkButton from "../member/BookmarkButton";
 // 리스트로 보기 · 이번 주 팝업의 포스터 카드 (A-List / A-MList 시안).
 // 포스터(3:4, 민트 테두리 2.5px · 모서리 12px) 위에 상태 · 지역 · 칩 · 북마크, 아래에 작품(Jua) · 매장 · 기간.
 // PC 에서 마우스를 올리면 1차 프로젝트 카드처럼 어두운 초록 → 민트 막이 포스터 전체로 펼쳐지며 작품 · 매장 · 기간 ·
-// 캐릭터 · 주소 · 특전 전부 · 이벤트/굿즈 칩을 보여 준다 (12/30 사용자 요청. 터치 기기에는 hover 가 없어 막을 띄우지 않는다).
+// 캐릭터 · 주소와 특전 · 이벤트 · 굿즈가 있는지만 칩으로 보여 준다 (자세한 내용은 상세에서, 스크롤 없음) (12/30 사용자 요청. 터치 기기에는 hover 가 없어 막을 띄우지 않는다).
 // 예전 카드(cards.tsx PosterCard)와 같은 바깥 클래스(pcard-wrap · t · bm)를 남겨 시험 스크립트가 그대로 돈다.
 
 /** '~ 12.15' (열린 뒤) · '11.28 ~' (열리기 전) — 모바일 카드의 짧은 기간 */
@@ -55,33 +55,23 @@ export default function BrowseCard({ p, today }: { p: Item; today: string }) {
                 {one(p.address)}
               </span>
             )}
-            {p.perkList.length > 0 && (
-              <span className="bo-m">
-                <em>
-                  <GiftIcon /> 특전
-                </em>
-                <span className="bo-ul">
-                  {p.perkList.map((x, i) => (
-                    <span key={i}>{x}</span>
-                  ))}
-                </span>
-              </span>
-            )}
-            {p.tagList.length + p.goodsList.length > 0 && (
-              <span className="bo-m">
-                <em>
-                  <BagIcon /> 이벤트 · 굿즈
-                </em>
-                <span className="bo-chips">
-                  {p.tagList.map((x, i) => (
-                    <span key={`t${i}`} className="tag">
-                      {x}
-                    </span>
-                  ))}
-                  {p.goodsList.map((x, i) => (
-                    <span key={`g${i}`}>{x}</span>
-                  ))}
-                </span>
+            {p.perkList.length + p.tagList.length + p.goodsList.length > 0 && (
+              <span className="bo-chips">
+                {p.perkList.length > 0 && (
+                  <span className="tag">
+                    <GiftIcon /> 특전
+                  </span>
+                )}
+                {p.tagList.length > 0 && (
+                  <span>
+                    <SparkleIcon /> 이벤트
+                  </span>
+                )}
+                {p.goodsList.length > 0 && (
+                  <span>
+                    <BagIcon /> 굿즈
+                  </span>
+                )}
               </span>
             )}
           </span>
