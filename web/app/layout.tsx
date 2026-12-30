@@ -24,7 +24,9 @@ import { Suspense } from "react";
 import Toast from "@/components/member/Toast";
 import { MemberProvider, type MeLite } from "@/components/member/MemberContext";
 import type { BellData } from "@/components/member/Bell";
-import { bookmarkMarks, inbox, ruleSettings, whyOf } from "@/lib/server/member";
+import { bookingMarks, bookmarkMarks, withPrefs, inbox, ruleSettings, whyOf } from "@/lib/server/member";
+import { bookingMap } from "@/lib/server/booking";
+import { prefsOf } from "@/lib/server/push";
 import { ntfCookieName, ntfRead } from "@/lib/server/ntf";
 import { getMe, getMyFavs } from "@/lib/server/session";
 import { todayKST } from "@/lib/popup";
@@ -60,11 +62,14 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   let bell: BellData | null = null;
   if (me) {
     const today = todayKST();
-    const rules = await ruleSettings();
+    // 업데이트 6 (12/30): 회원 알림 설정 · 확인된 예약 오픈 일시도 함께 읽는다
+    const [baseRules, prefs, booking] = await Promise.all([ruleSettings(), prefsOf(me.key), bookingMap()]);
+    const rules = withPrefs(baseRules, prefs);
     const [box, read] = await Promise.all([inbox(me.key, rules, today), ntfRead(me.key)]);
+    const fav = new Set(favIds);
     bell = {
       inbox: box.slice(0, 10),
-      marks: bookmarkMarks(data.popups, new Set(favIds), rules, today),
+      marks: [...(prefs.booking ? bookingMarks(data.popups, fav, booking, today) : []), ...bookmarkMarks(data.popups, fav, rules, today)],
       cookie: ntfCookieName(me.key),
       read,
       near: { on: rules.near.enabled, why: whyOf("near", rules) },

@@ -14,11 +14,13 @@
     "test:rank": "tsc lib/rank.ts scripts/rank_check.ts --outDir .rank-check --module commonjs --target es2020 --esModuleInterop --skipLibCheck --types node && node .rank-check/scripts/rank_check.js"
   },
   "dependencies": {
+    "@types/web-push": "^3.6.4",
     "next": "15.5.29",
     "react": "19.1.0",
     "react-dom": "19.1.0",
     "server-only": "^0.0.1",
-    "sharp": "0.35.5"
+    "sharp": "0.35.5",
+    "web-push": "^3.6.7"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",

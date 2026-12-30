@@ -45,6 +45,10 @@ export const HEADERS: Record<string, string[]> = {
   events: [...BASE, "name", "anon", "sess", "cafe_id", "path", "ms"],
   // 015_soldout (특전 · 굿즈 소진 제보 → 관리자 확인, 12/29)
   soldout: [...BASE, "cafe_id", "kind", "reporter", "reporter_nick", "decision", "decided_at"],
+  // 016_alerts (예약 오픈 일시 제보 → 관리자 확인 · 푸시 주소 · 회원 알림 설정, 12/30)
+  booking_open: [...BASE, "cafe_id", "open_at", "reporter", "reporter_nick", "decision", "decided_at"],
+  push_subs: [...BASE, "member", "endpoint", "p256dh", "auth"],
+  alert_prefs: [...BASE, "on_booking", "on_open", "on_end"],
 };
 const FLOATS = new Set(["lat", "lng"]); // DB 는 double precision (빈칸 ↔ null)
 const INTS = new Set(["revision", "calls", "ms"]); // DB 는 integer

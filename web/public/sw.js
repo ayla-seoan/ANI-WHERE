@@ -3,7 +3,7 @@
  * - 화면(HTML): 네트워크 먼저, 실패하면 저장된 화면 → 그것도 없으면 /offline
  * - 바꿀 때는 VERSION 을 올린다. activate 때 예전 캐시를 지운다.
  */
-const VERSION = "v5"; // v5: A안 로고 · 마스코트 (11/25), v4: 관리자·등록하기도 저장하지 않는다 (v3: 회원 기능 — 로그인·내 캘린더 화면은 저장하지 않는다, v2: 앱과 같은 화면)
+const VERSION = "v6"; // v6: 푸시 알림 받기 (12/30), v5: A안 로고 · 마스코트 (11/25), v4: 관리자·등록하기도 저장하지 않는다 (v3: 회원 기능 — 로그인·내 캘린더 화면은 저장하지 않는다, v2: 앱과 같은 화면)
 const STATIC_CACHE = `aniwhere-static-${VERSION}`;
 const PAGE_CACHE = `aniwhere-pages-${VERSION}`;
 const IMAGE_CACHE = `aniwhere-images-${VERSION}`;
@@ -111,4 +111,36 @@ self.addEventListener("fetch", (event) => {
   ) {
     event.respondWith(cacheFirst(request, STATIC_CACHE));
   }
+});
+
+// ---- 푸시 알림 (업데이트 6, 12/30): 서버가 보낸 { title, body, url, tag } 를 알림으로 띄우고, 누르면 그 화면을 연다
+self.addEventListener("push", (event) => {
+  let d = {};
+  try {
+    d = event.data ? event.data.json() : {};
+  } catch {
+    d = {};
+  }
+  event.waitUntil(
+    self.registration.showNotification(d.title || "ANI:WHERE", {
+      body: d.body || "",
+      icon: "/icons/icon-192.png",
+      badge: "/icons/icon-192.png",
+      tag: d.tag || undefined,
+      data: { url: typeof d.url === "string" && d.url.startsWith("/") ? d.url : "/calendar" },
+    }),
+  );
+});
+
+self.addEventListener("notificationclick", (event) => {
+  event.notification.close();
+  const url = (event.notification.data && event.notification.data.url) || "/calendar";
+  event.waitUntil(
+    self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((list) => {
+      for (const c of list) {
+        if ("focus" in c && "navigate" in c) return c.navigate(url).then((w) => (w || c).focus());
+      }
+      return self.clients.openWindow(url);
+    }),
+  );
 });

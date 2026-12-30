@@ -413,6 +413,10 @@ export async function purgeWithdrawn(key: string): Promise<boolean> {
   );
   await rewrite("visits", (rs) => rs.filter((r) => String(r.member) !== key));
   await rewrite("notices", (rs) => rs.filter((r) => String(r.target) !== key));
+  // 016: 푸시 주소 · 알림 설정도 지운다
+  await rewrite("push_subs", (rs) => rs.filter((r) => String(r.member) !== key));
+  await rewrite("alert_prefs", (rs) => rs.filter((r) => String(r.entry_id) !== key));
+  await rewrite("booking_open", (rs) => rs.map((r) => (String(r.reporter) === key ? { ...r, reporter_nick: "" } : r)));
   const d = await credLoad();
   for (const [lid, v] of Object.entries(d)) if (v.member_key === key) delete d[lid];
   await credSave(d);

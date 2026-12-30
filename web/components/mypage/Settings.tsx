@@ -13,6 +13,7 @@ import {
 } from "@/app/actions";
 import { submitWith } from "@/lib/submit";
 import { toast } from "@/components/member/Toast";
+import AlertSettings, { type AlertPrefs } from "./AlertSettings";
 
 // 마이페이지 '설정' (A-MyPage · A-MMyPage). 예전 /login '내 계정'(MyAccount)의 기능을 그대로 옮겼다 (앱 _my_account):
 // 닉네임 바꾸기 · 프로필 사진(선택 동의가 있어야 저장) · 기본 사진 · (아이디 가입) 비밀번호 바꾸기 · 처리방침 · 로그아웃 · 탈퇴.
@@ -40,7 +41,19 @@ function Msg({ s }: { s: FormState }) {
   return null;
 }
 
-export default function Settings({ a, suggest, notice }: { a: Account; suggest: string; notice: string }) {
+export default function Settings({
+  a,
+  suggest,
+  notice,
+  prefs,
+  pushKey,
+}: {
+  a: Account;
+  suggest: string;
+  notice: string;
+  prefs: AlertPrefs;
+  pushKey: string;
+}) {
   const router = useRouter(); // 사진을 바꾸면 화면(프로필 · 메뉴바 동그라미)을 바로 새 사진으로 (11/19 요청)
   const [rs, renameForm, renaming] = useActionState(renameAction, null);
   const [ps, pwForm] = useActionState(changePasswordAction, null);
@@ -85,6 +98,8 @@ export default function Settings({ a, suggest, notice }: { a: Account; suggest: 
           알림 내역
         </Link>
       </div>
+      {/* 업데이트 6 (12/30): 알림 종류 켜기/끄기 · 이 기기에서 푸시 받기 */}
+      <AlertSettings prefs={prefs} pushKey={pushKey} />
 
       <div className="mp-row">
         <span className="mp-row-t">

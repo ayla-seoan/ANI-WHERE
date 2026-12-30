@@ -116,7 +116,7 @@ export default function Bell({ data }: { data: BellData }) {
           <b className="ntf-h">북마크한 팝업</b>
           {data.marks.length === 0 && (
             <div className="ntf-empty">
-              오픈 3일 전부터 당일까지, 그리고 끝나기 3일 전부터 알려 드려요. 팝업을 북마크해 보세요.
+              예약 오픈 · 오픈 3일 전부터 당일까지, 그리고 끝나기 3일 전부터 알려 드려요. 팝업을 북마크해 보세요.
             </div>
           )}
           {data.marks.map((x) => (

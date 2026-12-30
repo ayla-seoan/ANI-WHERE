@@ -1,3 +1,4 @@
+import { prefsOf } from "@/lib/server/push";
 import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -9,7 +10,7 @@ import KeepBox, { type KeepItem, type KeepTab } from "@/components/member/KeepBo
 import SeasonFx from "@/components/member/SeasonFx";
 import { displayName } from "@/lib/server/auth";
 import { calTone } from "@/lib/server/a-member";
-import { inbox, myVisited, ruleSettings, whyOf } from "@/lib/server/member";
+import { inbox, myVisited, ruleSettings, whyOf, withPrefs } from "@/lib/server/member";
 import { monthWeeks, noticeHistory, upcoming, type CalEvent } from "@/lib/server/mycal";
 import { getMe, getMyFavs } from "@/lib/server/session";
 import { myStamps } from "@/lib/server/stamp";
@@ -41,7 +42,8 @@ export default async function CalendarPage({ searchParams }: Props) {
   const sp = await searchParams;
   const today = todayKST();
   const myName = displayName(me.row);
-  const [{ popups }, favIds, rules, stamps] = await Promise.all([getPopupData(), getMyFavs(), ruleSettings(), myStamps(myName)]);
+  const [{ popups }, favIds, baseRules, stamps, prefs] = await Promise.all([getPopupData(), getMyFavs(), ruleSettings(), myStamps(myName), prefsOf(me.key)]);
+  const rules = withPrefs(baseRules, prefs); // 업데이트 6: 마이페이지에서 끈 알림은 내역에도 안 나온다
   const fav = new Set(favIds);
   const events: CalEvent[] = popups
     .filter((p) => fav.has(p.id) && p.start && p.end && p.end >= today) // 끝난 팝업은 달력에서도 뺀다
