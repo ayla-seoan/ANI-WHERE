@@ -12,6 +12,7 @@ import { FilterLines } from "./BrowseIcons";
 import AskPanel from "../ask/AskPanel";
 import AskFab from "../ask/AskFab";
 import NoResult from "./NoResult";
+import FirstTip from "./FirstTip";
 import {
   EMPTY,
   SORTS,
@@ -101,6 +102,7 @@ export default function ListView({ items, today, ad }: { items: Item[]; today: s
               </button>
             </div>
           )}
+          <FirstTip />
           {/* 목록 위 줄 (A-List): 팝업 카페 N곳 · 북마크 · 지역 고르기 · 걸린 필터 칩 · 정렬. 모바일은 제목 + 필터 버튼, 그 아래 칩 줄 */}
           <div className="listtools">
             <h1 className="listbar" id="l-count">

@@ -283,21 +283,52 @@ function Improve({ rows }: { rows: SurveyRow[] }) {
 }
 
 /** 4차 (12/30 새 폼): 예전 설문과 같은 과업 4개는 1차 · 2차 옆에, 새로 넣은 할 일은 따로 */
+// 2차 설문에서 막힌 곳 → 그래서 바꾼 결정 (PRD.md 2절과 같은 내용 · 같은 숫자). 마지막 칸은 그 결정을 확인하는 예전 과제
+const DECISIONS: [string, string, string, string][] = [
+  ["참고 웹사이트가 아래에 있음 8번 · 링크가 여러 개라 헷갈림 6번", "상세의 공식 공지 링크를 위로, '공식 → 예약 → 기타' 순서로", "12/29", "질문 4"],
+  ["팔로우한 게 안 보임 7번 · 캘린더 위치를 모름 5번 · 지도 보기 안에 있어 못 찾음 4번", "'내 캘린더' 탭을 손님에게도 보이게", "12/29", "질문 3"],
+  ["팔로우 스위치가 작음 6번 · 지역 필터가 여러 단계 4번 · 주말 기간 확인이 어려움 3번", "'북마크만' 스위치 키우기 + '이번 주말' 버튼", "12/29", "질문 1"],
+  ["바라는 점 1위 작품별 모아보기 5명 · 작품 검색 결과가 많음 5번", "작품별 모아보기", "12/29", "질문 2"],
+  ["굿즈 품절 여부 4명 · 특전 소진 여부 2명", "특전 · 굿즈 소진 표시 (제보 → 관리자 확인)", "12/29", ""],
+  ["예약 오픈 일정 알림 3명 · 알림 기능 2명", "예약 오픈 일시 알림 · 알림 설정 · 푸시", "12/30", ""],
+];
+
 function Fourth({ rows, rows4, error4 }: { rows: SurveyRow[]; rows4: SurveyRow[]; error4: string }) {
   if (error4) return <Note kind="warn">{error4}</Note>;
-  if (!rows4.length)
-    return (
-      <Note icon={<IcHourglass />}>
-        4차 폼 응답이 아직 없어요. 참여자가{" "}
-        <a href={SURVEY4_FORM} target="_blank" rel="noopener noreferrer">
-          4차 폼
-        </a>
-        을 내면 1분 안에 여기에 보여요.
-      </Note>
-    );
   const c = surveyCompare(rows);
   const [a, b] = [c["1차"], c["2차"]];
   const d = survey4Summary(rows4);
+  const decisions = (
+    <section className="ax-card">
+      <div className="ax-card-h">
+        <h2>테스트에서 바뀐 결정 ({DECISIONS.length}건)</h2>
+      </div>
+      <Table
+        columns={["2차 설문에서 나온 것", "바꾼 결정", "배포", "확인하는 과제", "2차 성공률", "4차 성공률"]}
+        rows={DECISIONS.map(([why, what, when, task]) => ({
+          "2차 설문에서 나온 것": why,
+          "바꾼 결정": what,
+          배포: when,
+          "확인하는 과제": task ? `${task} (${SURVEY_TASKS[task]})` : "설문 과제 없음",
+          "2차 성공률": task ? fmt(b.과제별[task].성공률, "%") : "-",
+          "4차 성공률": task ? (rows4.length ? fmt(d.같은과업.과제별[task].성공률, "%") : "받는 중") : "-",
+        }))}
+      />
+    </section>
+  );
+  if (!rows4.length)
+    return (
+      <>
+        <Note icon={<IcHourglass />}>
+          4차 폼 응답이 아직 없어요. 참여자가{" "}
+          <a href={SURVEY4_FORM} target="_blank" rel="noopener noreferrer">
+            4차 폼
+          </a>
+          을 내면 1분 안에 여기에 보여요.
+        </Note>
+        {decisions}
+      </>
+    );
   const f = d.같은과업;
   const T = Object.entries(SURVEY_TASKS);
   const lines: [string, number | null, number | null, number | null, string, boolean][] = [
@@ -314,6 +345,7 @@ function Fourth({ rows, rows4, error4 }: { rows: SurveyRow[]; rows4: SurveyRow[]
   ];
   return (
     <>
+      {decisions}
       <section className="ax-card">
         <div className="ax-card-h">
           <h2>예전 설문과 같은 과업 (1차 {a.응답자}명 · 2차 {b.응답자}명 · 4차 {d.응답자}명)</h2>
